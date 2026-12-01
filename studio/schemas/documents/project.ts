@@ -9,14 +9,14 @@ import {
   sameLanguageReferenceFilter,
 } from "../constants/references";
 import { languageField } from "../fields/languageField";
-import { PAGE_GROUPS } from "../fields/pageGroups";
+import { PROJECT_GROUPS } from "../fields/pageGroups";
 
 export const project = defineType({
   name: "project",
   title: "Project",
   type: "document",
   icon: CaseIcon,
-  groups: PAGE_GROUPS,
+  groups: PROJECT_GROUPS,
   fieldsets: [
     {
       name: "card",
@@ -31,7 +31,6 @@ export const project = defineType({
       name: "title",
       title: "Title",
       type: "string",
-      group: "content",
       validation: (rule) => rule.required(),
     },
     {
@@ -46,19 +45,17 @@ export const project = defineType({
         isUnique: isUniquePerLanguage,
       },
       validation: validateSlug,
-      group: "content",
     },
     {
       name: "body",
-      title: "Body",
+      title: "Text",
       type: "richTextMedia",
-      group: "content",
+      group: "text",
     },
     {
       name: "titleMedia",
       title: "Title media",
       type: "module.media",
-      group: "content",
       fieldset: "card",
       /* `module.media` checks its own type and asset fields. */
       validation: (rule) => rule.required(),
@@ -79,7 +76,6 @@ export const project = defineType({
           },
         },
       ],
-      group: "content",
       fieldset: "card",
     },
     {

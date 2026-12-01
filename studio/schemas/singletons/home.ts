@@ -19,10 +19,9 @@ export const home = defineType({
       name: "title",
       title: "Title",
       type: "string",
-      group: "content",
       validation: (rule) => rule.required(),
     },
-    modulesArrayField({ group: "content" }),
+    modulesArrayField({ group: "modules" }),
     {
       name: "seo",
       title: "SEO",

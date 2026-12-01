@@ -31,9 +31,15 @@ export const mediaVideo = defineType({
       options: { hotspot: true },
     },
     {
+      name: "caption",
+      title: "Caption",
+      type: "string",
+    },
+    {
       name: "videoSettings",
       title: "Video player settings",
       type: "object",
+      options: { collapsible: true, collapsed: true },
       fields: [
         {
           type: "boolean",
@@ -49,11 +55,6 @@ export const mediaVideo = defineType({
           initialValue: true,
         },
       ],
-    },
-    {
-      name: "caption",
-      title: "Caption",
-      type: "string",
     },
   ],
   preview: {

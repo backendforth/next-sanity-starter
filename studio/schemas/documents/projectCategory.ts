@@ -13,6 +13,8 @@ export const projectCategory = defineType({
     {
       name: "title",
       title: "Title",
+      description:
+        "Shows as a tag on project cards and as a filter in Content references.",
       type: "string",
       validation: (rule) => rule.required(),
     },

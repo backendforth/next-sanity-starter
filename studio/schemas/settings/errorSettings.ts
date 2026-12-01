@@ -1,5 +1,4 @@
 import { ErrorOutlineIcon } from "@sanity/icons/ErrorOutline";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 import { onePerLanguage } from "../../utils/onePerLanguage";
 import { languageField } from "../fields/languageField";
@@ -10,28 +9,20 @@ export const errorSettings = defineType({
   type: "document",
   validation: onePerLanguage,
   icon: ErrorOutlineIcon,
-  groups: [
-    {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-  ],
   fields: [
     languageField,
     {
       name: "notFoundTitle",
       title: "404 — Title",
+      description: "The heading of the page a missing address shows.",
       type: "string",
-      group: "editorial",
       validation: (rule) => rule.required(),
     },
     {
       name: "notFoundBody",
       title: "404 — Body",
       type: "richText",
-      description: "Basic rich text (no media modules).",
-      group: "editorial",
+      description: "The text under it, e.g. where to go instead.",
     },
   ],
   preview: {

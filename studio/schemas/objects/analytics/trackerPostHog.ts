@@ -9,6 +9,13 @@ export const trackerPostHog = defineType({
   description:
     "Session replay and autocapture are configured in PostHog, not here — if replay is on, treat this like Microsoft Clarity. " +
     CONTROLLER_CHECKLIST,
+  fieldsets: [
+    {
+      name: "cookieBanner",
+      title: "Cookie banner",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: "enabled",
@@ -19,6 +26,8 @@ export const trackerPostHog = defineType({
     defineField({
       name: "apiKey",
       title: "Project API key",
+      description:
+        "PostHog → Project settings → Project API key (starts with phc_).",
       type: "string",
       validation: (rule) => rule.custom(requiredWhenEnabled("API key")),
     }),
@@ -40,12 +49,15 @@ export const trackerPostHog = defineType({
     }),
     defineField({
       name: "cookieBannerLabel",
+      fieldset: "cookieBanner",
       title: "Cookie banner label",
+      description: "The provider's name in the cookie preferences.",
       type: "string",
       initialValue: "PostHog",
     }),
     defineField({
       name: "cookieBannerDescription",
+      fieldset: "cookieBanner",
       title: "Cookie banner description",
       description:
         "Shown in every language. Empty = the default text in the banner's language.",

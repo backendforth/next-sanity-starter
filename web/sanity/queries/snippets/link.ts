@@ -33,6 +33,7 @@ export const linkQuery = `
     type == "function" => {
       "linkType": "linkFunction",
       "func": func { key }
-    }
+    },
+    { "linkType": null }
   )
 `;

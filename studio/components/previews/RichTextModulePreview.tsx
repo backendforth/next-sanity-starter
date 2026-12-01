@@ -43,6 +43,7 @@ export function richTextModulePreview(
   componentTitle: string,
   { showTitle }: { showTitle: boolean },
 ) {
+  // biome-ignore lint/correctness/noComponentHookFactories: called once per module at schema definition time, so the component identity is stable.
   return function RichTextModulePreview(props: PreviewProps) {
     const { subtitle, media } = props;
     const title = showTitle ? props.title : undefined;

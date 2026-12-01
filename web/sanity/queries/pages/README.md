@@ -4,11 +4,11 @@
 
 ## Contents
 
-| File | Export | Selects | Fetcher (`fetchSanityData.ts`) |
-|------|--------|---------|--------------------------------|
-| `home.ts` | `homeQuery` | `home` in `$locale` | `fetchHomeDocument(locale)` |
-| `page.ts` | `pageBySlugQuery` | `page` by `$slug` in `$locale` | `fetchPageBySlug(slug, locale)` |
-| `work.ts` | `workQuery` | `work` in `$locale` | `fetchWorkDocument(locale)` |
+| File         | Export               | Selects                           | Fetcher (`fetchSanityData.ts`)     |
+| ------------ | -------------------- | --------------------------------- | ---------------------------------- |
+| `home.ts`    | `homeQuery`          | `home` in `$locale`               | `fetchHomeDocument(locale)`        |
+| `page.ts`    | `pageBySlugQuery`    | `page` by `$slug` in `$locale`    | `fetchPageBySlug(slug, locale)`    |
+| `work.ts`    | `workQuery`          | `work` in `$locale`               | `fetchWorkDocument(locale)`        |
 | `project.ts` | `projectBySlugQuery` | `project` by `$slug` in `$locale` | `fetchProjectBySlug(slug, locale)` |
 
 Slug lists (one row per language version) and the sitemap query live in **`../snippets/sitemap.ts`**; `cachedSanityQuery.ts` reads them (`cachedPageSlugs`, `cachedProjectSlugs`, `cachedSitemapPages`).

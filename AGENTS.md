@@ -23,20 +23,20 @@ Before writing code:
 
 ## Repository map
 
-| Path | Purpose |
-|---|---|
-| `web/` | Next.js 16 app (App Router). User-facing site. |
-| `studio/` | Sanity Studio v6. Editorial UI + schemas. |
-| `studio/netlify.toml` | Netlify pipeline for the Studio — the default hosting, a second Netlify site with package directory `studio`. The root `netlify.toml` is the web site's. |
-| `packages/sanity-dataset-resolve/` | Shared dev/prod dataset resolver used by web + studio. |
-| `packages/site-languages/` | The `siteLanguageSettings` projection, row rules and `en` fallback, shared by the web's routing and the Studio's language config. |
-| `packages/check-wiring/` | `check:wiring`, `check:typegen` and the wiring manifest (`src/manifest.mjs`) both checks and the scaffolder use. |
-| `packages/scaffold-module/` | `gen:module` — scaffolds and wires a module; `clear:modules` — empties the page stack. |
-| `studio/schemas/objects/modules/` | **Schema half** of every module. |
-| `web/src/components/modules/` | **Component half** of every module. |
-| `web/sanity/queries/components/modules/` | GROQ projection per module. |
-| `web/sanity/types.ts` | Names for the generated query types (`sanity.types.gen.ts`). Derived only. |
-| `web/src/i18n/` | Locale routing, fallback config, path utils. |
+| Path                                     | Purpose                                                                                                                                                  |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web/`                                   | Next.js 16 app (App Router). User-facing site.                                                                                                           |
+| `studio/`                                | Sanity Studio v6. Editorial UI + schemas.                                                                                                                |
+| `studio/netlify.toml`                    | Netlify pipeline for the Studio — the default hosting, a second Netlify site with package directory `studio`. The root `netlify.toml` is the web site's. |
+| `packages/sanity-dataset-resolve/`       | Shared dev/prod dataset resolver used by web + studio.                                                                                                   |
+| `packages/site-languages/`               | The `siteLanguageSettings` projection, row rules and `en` fallback, shared by the web's routing and the Studio's language config.                        |
+| `packages/check-wiring/`                 | `check:wiring`, `check:typegen` and the wiring manifest (`src/manifest.mjs`) both checks and the scaffolder use.                                         |
+| `packages/scaffold-module/`              | `gen:module` — scaffolds and wires a module; `clear:modules` — empties the page stack.                                                                   |
+| `studio/schemas/objects/modules/`        | **Schema half** of every module.                                                                                                                         |
+| `web/src/components/modules/`            | **Component half** of every module.                                                                                                                      |
+| `web/sanity/queries/components/modules/` | GROQ projection per module.                                                                                                                              |
+| `web/sanity/types.ts`                    | Names for the generated query types (`sanity.types.gen.ts`). Derived only.                                                                               |
+| `web/src/i18n/`                          | Locale routing, fallback config, path utils.                                                                                                             |
 
 ## The module pattern (the most important concept)
 
@@ -49,14 +49,14 @@ A **module** is one content block. It exists as two halves that must always evol
 
 `pnpm gen:module <Name>` creates the files and patches every list below; `pnpm check:wiring` compares them exactly (a missing entry fails, and so does an entry without a schema). By hand, touch all six.
 
-| # | File | What |
-|---|---|---|
-| 1 | `studio/schemas/objects/modules/module<Name>.ts` | `defineType` with `name: "module.<id>"`, fields, `preview`, optional `icon`. |
-| 2 | `studio/schemas/index.ts` | Import + add to `schemaTypes` array. Group with other `module.*`. |
-| 3 | `studio/schemas/fields/modulesArrayField.ts` | Append `{ type: "module.<id>" }` to `moduleTypes` so the module is insertable in document-level `modules[]` fields. |
-| 4 | `web/src/components/modules/Module<Name>.tsx` | React component typed `module: ModuleOf<"module.<id>">`. Accept `{ module, locale, siteLocale }` (and any module-specific props). No `data-sanity` in the component: `ModulesRenderer` sets it. |
-| 5 | `web/src/components/modules/ModulesRenderer.tsx` | A `case "module.<id>":` in `renderModuleChild()`. The switch on `mod`'s `_type` ends in `const unhandled: never = _type`, so a module the query returns without a `case` fails `tsc`. |
-| 6 | `web/sanity/queries/components/modules/<name>.ts` | `module<Name>Query` — the GROQ projection (`_type == "module.<id>" => { ...fields }`), listed in `modulesQuery` in `queries/components/modules/index.ts`. |
+| #   | File                                              | What                                                                                                                                                                                            |
+| --- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `studio/schemas/objects/modules/module<Name>.ts`  | `defineType` with `name: "module.<id>"`, fields, `preview`, optional `icon`.                                                                                                                    |
+| 2   | `studio/schemas/index.ts`                         | Import + add to `schemaTypes` array. Group with other `module.*`.                                                                                                                               |
+| 3   | `studio/schemas/fields/modulesArrayField.ts`      | Append `{ type: "module.<id>" }` to `moduleTypes` so the module is insertable in document-level `modules[]` fields.                                                                             |
+| 4   | `web/src/components/modules/Module<Name>.tsx`     | React component typed `module: ModuleOf<"module.<id>">`. Accept `{ module, locale, siteLocale }` (and any module-specific props). No `data-sanity` in the component: `ModulesRenderer` sets it. |
+| 5   | `web/src/components/modules/ModulesRenderer.tsx`  | A `case "module.<id>":` in `renderModuleChild()`. The switch on `mod`'s `_type` ends in `const unhandled: never = _type`, so a module the query returns without a `case` fails `tsc`.           |
+| 6   | `web/sanity/queries/components/modules/<name>.ts` | `module<Name>Query` — the GROQ projection (`_type == "module.<id>" => { ...fields }`), listed in `modulesQuery` in `queries/components/modules/index.ts`.                                       |
 
 Then `pnpm generate` and commit `studio/schema.json` and `web/sanity/sanity.types.gen.ts`; CI rejects a diff. The module's TS type is not a wiring point — it is `ModuleOf<"module.<id>">`, derived from the generated query types of the page stack and of rich text, so it does not depend on either.
 
@@ -74,14 +74,14 @@ A module can also be insertable inside rich text (`richTextMedia`). That is a ch
 
 ### DO / DON'T
 
-| ✅ DO | ❌ DON'T |
-|---|---|
-| Ship schema + component + query + generated types in **one** commit. | Land a Studio schema without its web counterpart (or vice versa). |
-| Render new content via `ModulesRenderer`. | Add an ad-hoc page section directly inside a page template. |
-| Reuse `media.image`, `media.video`, `media.videoLoop` from `studio/schemas/objects/media/`. | Re-declare image/video field shapes inline in a new module. |
-| Run `pnpm generate` after every schema or query edit. | Hand-edit `web/sanity/sanity.types.gen.ts` or `studio/schema.json`. |
-| Make a module inline only when it belongs inside text, and then in all three places. | Register an inline type in one place and not the others. |
-| Use `pnpm typecheck` to catch wiring drift. | Mark work "done" without typecheck + format passing. |
+| ✅ DO                                                                                       | ❌ DON'T                                                            |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Ship schema + component + query + generated types in **one** commit.                        | Land a Studio schema without its web counterpart (or vice versa).   |
+| Render new content via `ModulesRenderer`.                                                   | Add an ad-hoc page section directly inside a page template.         |
+| Reuse `media.image`, `media.video`, `media.videoLoop` from `studio/schemas/objects/media/`. | Re-declare image/video field shapes inline in a new module.         |
+| Run `pnpm generate` after every schema or query edit.                                       | Hand-edit `web/sanity/sanity.types.gen.ts` or `studio/schema.json`. |
+| Make a module inline only when it belongs inside text, and then in all three places.        | Register an inline type in one place and not the others.            |
+| Use `pnpm typecheck` to catch wiring drift.                                                 | Mark work "done" without typecheck + format passing.                |
 
 ## Sanity data types (TypeGen) and stega
 
@@ -136,54 +136,54 @@ The repo has three pnpm scopes: **root** (orchestrates the monorepo), **web** (N
 
 ### Root (run from repo root)
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Start web (3000) and studio (3333) in parallel. |
-| `pnpm web:dev` | Start the web app only. |
-| `pnpm studio:dev` | Start the Studio only (uses `studio/scripts/dev-with-hint.mjs`). |
-| `pnpm build` | Build both apps. |
-| `pnpm studio:build` | Build the Studio only. |
-| `pnpm studio:deploy` | Deploy the Studio to Sanity Hosting (`*.sanity.studio`, production target) — the alternative to Netlify. |
-| `pnpm studio:register` | Register the Netlify-hosted Studio URL (`SANITY_STUDIO_HOSTING_URL`) with Sanity and upload the schema. Netlify production deploys run it when `SANITY_AUTH_TOKEN` is set. |
-| `pnpm generate` | Studio schema extract, web query typegen, then `check:typegen`. **Run after every schema or query edit.** |
-| `pnpm studio:sync-prod-to-dev` | Clone production dataset → development. |
-| `pnpm typecheck` | `tsc --noEmit` in every workspace package with a `typecheck` script (web, studio, check-wiring, scaffold-module). |
-| `pnpm lint` | `biome ci .`: format, lint and import order, no writes. The pre-push hook and CI run it. |
-| `pnpm format` | `biome check --write .` (auto-fix). |
-| `pnpm gen:module <Name>` | Scaffold a new module: creates the schema, component and query files and wires all 6 points, the `ModulesRenderer` `case` included (`--inline` also registers it in the three inline places). Writes nothing if any anchor is missing. PascalCase name. Add `--dry-run` to preview. |
-| `pnpm clear:modules` | Empty the page stack before a project builds its own modules: deletes every module rich text doesn't embed (schema, component, query, and the component files only it imports) and takes the inline ones out of the three page-stack places. Writes nothing if any slot is missing. Add `--dry-run` to preview, then `pnpm generate`. |
-| `pnpm check:wiring` | Compare the module schemas with the schema index, both ways, the three page-stack places and the three inline places each with each other, and fail an unused module. CI gate. |
-| `pnpm check:typegen` | Every `defineQuery` in `web/sanity/` got a generated type (TypeGen skips queries it can't evaluate silently). Part of `pnpm generate`. |
-| `pnpm test:tooling` | `node:test` suites for check-wiring and gen:module, including end-to-end runs of `gen:module` and `clear:modules`. CI gate. |
-| `pnpm up -r` | pnpm built-in: update every workspace's dependencies within their ranges (`--latest` crosses them, `-i` picks interactively). `pnpm --filter studio up` does the Studio only. |
+| Command                        | Purpose                                                                                                                                                                                                                                                                                                                               |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                     | Start web (3000) and studio (3333) in parallel.                                                                                                                                                                                                                                                                                       |
+| `pnpm web:dev`                 | Start the web app only.                                                                                                                                                                                                                                                                                                               |
+| `pnpm studio:dev`              | Start the Studio only (uses `studio/scripts/dev-with-hint.mjs`).                                                                                                                                                                                                                                                                      |
+| `pnpm build`                   | Build both apps.                                                                                                                                                                                                                                                                                                                      |
+| `pnpm studio:build`            | Build the Studio only.                                                                                                                                                                                                                                                                                                                |
+| `pnpm studio:deploy`           | Deploy the Studio to Sanity Hosting (`*.sanity.studio`, production target) — the alternative to Netlify.                                                                                                                                                                                                                              |
+| `pnpm studio:register`         | Register the Netlify-hosted Studio URL (`SANITY_STUDIO_HOSTING_URL`) with Sanity and upload the schema. Netlify production deploys run it when `SANITY_AUTH_TOKEN` is set.                                                                                                                                                            |
+| `pnpm generate`                | Studio schema extract, web query typegen, then `check:typegen`. **Run after every schema or query edit.**                                                                                                                                                                                                                             |
+| `pnpm studio:sync-prod-to-dev` | Clone production dataset → development.                                                                                                                                                                                                                                                                                               |
+| `pnpm typecheck`               | `tsc --noEmit` in every workspace package with a `typecheck` script (web, studio, check-wiring, scaffold-module).                                                                                                                                                                                                                     |
+| `pnpm lint`                    | `biome ci .`: format, lint and import order, no writes. The pre-push hook and CI run it.                                                                                                                                                                                                                                              |
+| `pnpm format`                  | `biome check --write .` (auto-fix).                                                                                                                                                                                                                                                                                                   |
+| `pnpm gen:module <Name>`       | Scaffold a new module: creates the schema, component and query files and wires all 6 points, the `ModulesRenderer` `case` included (`--inline` also registers it in the three inline places). Writes nothing if any anchor is missing. PascalCase name. Add `--dry-run` to preview.                                                   |
+| `pnpm clear:modules`           | Empty the page stack before a project builds its own modules: deletes every module rich text doesn't embed (schema, component, query, and the component files only it imports) and takes the inline ones out of the three page-stack places. Writes nothing if any slot is missing. Add `--dry-run` to preview, then `pnpm generate`. |
+| `pnpm check:wiring`            | Compare the module schemas with the schema index, both ways, the three page-stack places and the three inline places each with each other, and fail an unused module. CI gate.                                                                                                                                                        |
+| `pnpm check:typegen`           | Every `defineQuery` in `web/sanity/` got a generated type (TypeGen skips queries it can't evaluate silently). Part of `pnpm generate`.                                                                                                                                                                                                |
+| `pnpm test:tooling`            | `node:test` suites for check-wiring and gen:module, including end-to-end runs of `gen:module` and `clear:modules`. CI gate.                                                                                                                                                                                                           |
+| `pnpm up -r`                   | pnpm built-in: update every workspace's dependencies within their ranges (`--latest` crosses them, `-i` picks interactively). `pnpm --filter studio up` does the Studio only.                                                                                                                                                         |
 
 ### web (run from `web/` or via `pnpm --filter web run …`)
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | `next dev` (Turbopack). |
-| `pnpm build` | `next build`. |
-| `pnpm start` | `next start` (after `build`). |
-| `pnpm typecheck` | `tsc --noEmit` (web only). |
-| `pnpm lint` | Biome on `web/`. |
-| `pnpm format` | `biome check --write` on `web/`. |
-| `pnpm generate` | `sanity typegen generate` — query types into `sanity/sanity.types.gen.ts`. Run via the root `pnpm generate`. |
+| Command          | Purpose                                                                                                      |
+| ---------------- | ------------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`       | `next dev` (Turbopack).                                                                                      |
+| `pnpm build`     | `next build`.                                                                                                |
+| `pnpm start`     | `next start` (after `build`).                                                                                |
+| `pnpm typecheck` | `tsc --noEmit` (web only).                                                                                   |
+| `pnpm lint`      | Biome on `web/`.                                                                                             |
+| `pnpm format`    | `biome check --write` on `web/`.                                                                             |
+| `pnpm generate`  | `sanity typegen generate` — query types into `sanity/sanity.types.gen.ts`. Run via the root `pnpm generate`. |
 
 ### studio (run from `studio/` or via `pnpm --filter studio run …`)
 
-| Command | Purpose |
-|---|---|
-| `pnpm dev` | Studio dev server via `scripts/dev-with-hint.mjs`. |
-| `pnpm start` | `sanity start`. |
-| `pnpm build` | `sanity build`. |
-| `pnpm run deploy` | `SANITY_STUDIO_DEPLOYMENT_TARGET=production sanity deploy` (Sanity Hosting). Needs `run`: `pnpm deploy` is a pnpm built-in. |
-| `pnpm register` | `node scripts/register-hosting.mjs` → `sanity deploy --external`. Pass `--dry-run` to preview. |
-| `pnpm generate` | `sanity schema extract --enforce-required-fields --force` → `schema.json`, which the web typegen reads. Run via the root `pnpm generate`. |
-| `pnpm sync:prod-to-dev` | Sync production dataset → dev (interactive confirmation). |
+| Command                   | Purpose                                                                                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                | Studio dev server via `scripts/dev-with-hint.mjs`.                                                                                           |
+| `pnpm start`              | `sanity start`.                                                                                                                              |
+| `pnpm build`              | `sanity build`.                                                                                                                              |
+| `pnpm run deploy`         | `SANITY_STUDIO_DEPLOYMENT_TARGET=production sanity deploy` (Sanity Hosting). Needs `run`: `pnpm deploy` is a pnpm built-in.                  |
+| `pnpm register`           | `node scripts/register-hosting.mjs` → `sanity deploy --external`. Pass `--dry-run` to preview.                                               |
+| `pnpm generate`           | `sanity schema extract --enforce-required-fields --force` → `schema.json`, which the web typegen reads. Run via the root `pnpm generate`.    |
+| `pnpm sync:prod-to-dev`   | Sync production dataset → dev (interactive confirmation).                                                                                    |
 | `pnpm mux:migrate-assets` | One-off: lists Mux assets with static MP4 or premium encoding; `-- --apply` turns static MP4 off. Needs `MUX_TOKEN_ID` / `MUX_TOKEN_SECRET`. |
-| `pnpm typecheck` | `tsc --noEmit` (studio only). |
-| `pnpm lint` | Biome on `studio/`. |
-| `pnpm format` | `biome check --write` on `studio/`. |
+| `pnpm typecheck`          | `tsc --noEmit` (studio only).                                                                                                                |
+| `pnpm lint`               | Biome on `studio/`.                                                                                                                          |
+| `pnpm format`             | `biome check --write` on `studio/`.                                                                                                          |
 
 ## i18n — the multilingual structure
 
@@ -197,11 +197,11 @@ The starter does **not** filter locales in GROQ. Every translatable field is an 
 
 ### Required resolver utilities
 
-| Utility | Use for |
-|---|---|
-| `pickLocalizedString(entries, locale, siteLocale)` | Single i18n string field (title, alt, label). |
+| Utility                                                        | Use for                                                                                                                                                                           |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pickLocalizedString(entries, locale, siteLocale)`             | Single i18n string field (title, alt, label).                                                                                                                                     |
 | `pickLocalizedPortableTextBlocks(entries, locale, siteLocale)` | `internationalizedArrayRichText*` bodies — the block array for the locale, `[]` when empty. Embedded `module.*` objects stay untouched; their renderers resolve their own fields. |
-| `pickLocalizedValue(entries, locale, siteLocale)` | Any other i18n value. All three are generic over the entry's `value`, so the generated query types come back typed. |
+| `pickLocalizedValue(entries, locale, siteLocale)`              | Any other i18n value. All three are generic over the entry's `value`, so the generated query types come back typed.                                                               |
 
 **Fallback chain (must-know):** exact locale → base tag (`en-US` → `en`) → `siteLocale.localeIds` in order → first non-empty entry.
 
@@ -221,22 +221,22 @@ URL /[locale]/[slug]
 
 ### i18n DO / DON'T
 
-| ✅ DO | ❌ DON'T |
-|---|---|
-| Project full i18n arrays in GROQ. | `coalesce(field[language=="en"].value, …)` — breaks fallback chain. |
-| Read fields via `pickLocalizedString` / `pickLocalizedPortableTextBlocks` in components. | Index arrays directly (`title[0].value`, `title.find(t => t.language === locale)`). |
-| Add a new language **only** by editing the `siteLanguageSettings` singleton in Studio. | Hardcode `"en"` / `"de"` outside `web/src/i18n/`. |
-| Pass `{ locale, siteLocale }` as props through every render boundary. | Read the locale from `useRouter()`, `usePathname()`, `window.location` or cookies inside a module — breaks SSR and the Presentation iframe. |
-| Mark translatable schema fields with `internationalizedArray*`. | Use a plain `string` or `array` field for translatable content. |
-| Extend `sanityLocalizedText.ts` if a new resolver is genuinely needed. | Write a parallel ad-hoc resolver inside a component. |
+| ✅ DO                                                                                    | ❌ DON'T                                                                                                                                    |
+| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Project full i18n arrays in GROQ.                                                        | `coalesce(field[language=="en"].value, …)` — breaks fallback chain.                                                                         |
+| Read fields via `pickLocalizedString` / `pickLocalizedPortableTextBlocks` in components. | Index arrays directly (`title[0].value`, `title.find(t => t.language === locale)`).                                                         |
+| Add a new language **only** by editing the `siteLanguageSettings` singleton in Studio.   | Hardcode `"en"` / `"de"` outside `web/src/i18n/`.                                                                                           |
+| Pass `{ locale, siteLocale }` as props through every render boundary.                    | Read the locale from `useRouter()`, `usePathname()`, `window.location` or cookies inside a module — breaks SSR and the Presentation iframe. |
+| Mark translatable schema fields with `internationalizedArray*`.                          | Use a plain `string` or `array` field for translatable content.                                                                             |
+| Extend `sanityLocalizedText.ts` if a new resolver is genuinely needed.                   | Write a parallel ad-hoc resolver inside a component.                                                                                        |
 
 ## Mux video resolution
 
-| Layer | Where | Value |
-|---|---|---|
-| Encoding ceiling (what Mux stores) | `options: { max_resolution_tier }` on the `mux.video` field | `media.video` **2160p**, `media.videoLoop` **1440p** |
-| Plugin default | `muxInput({ max_resolution_tier })` in `studio/sanity.config.ts` | 1440p, overridden by the field options |
-| Playback ceiling | `MUX_PLAYBACK_MAX_TIER` in `web/src/utils/muxPlayback.ts` | 2160p for loops and the full player |
+| Layer                              | Where                                                            | Value                                                |
+| ---------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------- |
+| Encoding ceiling (what Mux stores) | `options: { max_resolution_tier }` on the `mux.video` field      | `media.video` **2160p**, `media.videoLoop` **1440p** |
+| Plugin default                     | `muxInput({ max_resolution_tier })` in `studio/sanity.config.ts` | 1440p, overridden by the field options               |
+| Playback ceiling                   | `MUX_PLAYBACK_MAX_TIER` in `web/src/utils/muxPlayback.ts`        | 2160p for loops and the full player                  |
 
 - **Encoding is the only knob.** To give loops 4K, set `videoLoop.ts` to `"2160p"`. Leave the web ceiling alone.
 - Assets uploaded before a change keep their old ladder until they are re-encoded in Mux.
@@ -301,27 +301,27 @@ See `web/src/i18n/README.md`.
 
 Always link to these; never duplicate their content.
 
-| README | Covers |
-|---|---|
-| `README.md` (root) | Setup from clone to production: layout, local setup, how the site works, env, deploy (staging, dataset per site, webhook), day-to-day commands. |
-| `studio/README.md` | Studio architecture, schema/structure wiring. |
-| `studio/schemas/README.md` | Adding schema types; module details beyond the wiring checklist. |
-| `studio/config/README.md` | Structure + Presentation wiring. |
-| `studio/config/structure/README.md` | Sidebar / desk structure patterns. |
-| `studio/utils/README.md` | Slug validation, label utils, language sync. |
-| `studio/scripts/README.md` | Dataset sync, deploy helpers. |
-| `web/README.md` | Web app overview, env, locales. |
-| `web/sanity/README.md` | Data-layer architecture, GROQ patterns, Presentation troubleshooting. |
-| `web/sanity/queries/README.md` | Query organisation (pages vs components vs snippets). |
-| `web/sanity/queries/snippets/README.md` | Reusable GROQ snippets. |
-| `web/sanity/queries/components/README.md` | Per-component projections. |
-| `web/sanity/queries/pages/README.md` | Per-route projections. |
-| `web/src/i18n/README.md` | i18n internals, locale flow, language settings. |
-| `web/src/assets/styles/README.md` | Tailwind v4 token setup. |
-| `web/src/assets/styles/tailwind/README.md` | Tailwind config split. |
-| `web/src/assets/fonts/README.md` | Font loading conventions. |
-| `packages/check-wiring/README.md` | What `check:wiring` and `check:typegen` check; the wiring manifest. |
-| `packages/scaffold-module/README.md` | `gen:module` usage, templates, tests. |
+| README                                     | Covers                                                                                                                                          |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `README.md` (root)                         | Setup from clone to production: layout, local setup, how the site works, env, deploy (staging, dataset per site, webhook), day-to-day commands. |
+| `studio/README.md`                         | Studio architecture, schema/structure wiring.                                                                                                   |
+| `studio/schemas/README.md`                 | Adding schema types; module details beyond the wiring checklist.                                                                                |
+| `studio/config/README.md`                  | Structure + Presentation wiring.                                                                                                                |
+| `studio/config/structure/README.md`        | Sidebar / desk structure patterns.                                                                                                              |
+| `studio/utils/README.md`                   | Slug validation, label utils, language sync.                                                                                                    |
+| `studio/scripts/README.md`                 | Dataset sync, deploy helpers.                                                                                                                   |
+| `web/README.md`                            | Web app overview, env, locales.                                                                                                                 |
+| `web/sanity/README.md`                     | Data-layer architecture, GROQ patterns, Presentation troubleshooting.                                                                           |
+| `web/sanity/queries/README.md`             | Query organisation (pages vs components vs snippets).                                                                                           |
+| `web/sanity/queries/snippets/README.md`    | Reusable GROQ snippets.                                                                                                                         |
+| `web/sanity/queries/components/README.md`  | Per-component projections.                                                                                                                      |
+| `web/sanity/queries/pages/README.md`       | Per-route projections.                                                                                                                          |
+| `web/src/i18n/README.md`                   | i18n internals, locale flow, language settings.                                                                                                 |
+| `web/src/assets/styles/README.md`          | Tailwind v4 token setup.                                                                                                                        |
+| `web/src/assets/styles/tailwind/README.md` | Tailwind config split.                                                                                                                          |
+| `web/src/assets/fonts/README.md`           | Font loading conventions.                                                                                                                       |
+| `packages/check-wiring/README.md`          | What `check:wiring` and `check:typegen` check; the wiring manifest.                                                                             |
+| `packages/scaffold-module/README.md`       | `gen:module` usage, templates, tests.                                                                                                           |
 
 ## Branch-specific notes
 
@@ -329,14 +329,14 @@ Both `main` and `variant/document-level` ship this file. The two branches have c
 
 **Verify before you trust this table.** It has been wrong in both directions: it described a much wider divergence for months after the branches had converged, and later claimed the variant still used `internationalizedArray*` fields when it had moved to plain ones (corrected 2026-10-13). If a row here contradicts the branch you are on, the branch wins — fix the row.
 
-| Aspect | `main` | `variant/document-level` |
-|---|---|---|
-| Where the locale lives | In the field. One document per page; translatable fields are `internationalizedArray*` (`[{ _key, language, value }]`). | In the document. One document per language; every translatable document type (`TRANSLATABLE_SCHEMA_TYPES` in `studio/sanity.config.ts`: `page`, `project`, `projectCategory`, `work`, `home`, `siteSettings`, `siteNav`, `errorSettings`, `siteCookieBanner`) has a `language` string field (`readOnly`, `hidden`, initial value `siteLanguageSettings.defaultLanguageId`) set by the plugin — **never edit it manually**. Content fields are plain (`string`, `richText`, `richTextMedia`). |
-| Studio plugin | `sanity-plugin-internationalized-array`, languages from `studio/config/sync/internationalizedArrayLanguages.ts`. | `@sanity/document-internationalization`, languages from `studio/config/sync/supportedLanguages.ts`; translations are linked through `translation.metadata` documents. |
-| GROQ | No locale parameter; singletons by type and `_id` (`*[_type == "siteSettings" && _id == "siteSettings"][0]`). The "never filter locale in GROQ" rule applies here. | Queries select the document for the route's language and take `$locale` (`*[_type == "siteSettings" && language == $locale][0]`). Selecting by `language` is the design here, not the anti-pattern. |
-| Render-time resolution | Every translatable field through `sanityLocalizedText.ts` (`pickLocalizedString` / `pickLocalizedPortableTextBlocks` / `pickLocalizedValue`). | Fields already hold the route's language; render them directly. Only `resolveLinkLabel` still resolves localized arrays: a dataset shared with `main` holds main-shaped documents a link can point at. |
-| Shared singletons | `siteLanguageSettings` (both branches) and `siteAnalyticsSettings` are global singletons addressed by `_id`. | Same. |
-| Layout chrome | `app/[locale]/layout.tsx` fetches the chrome bundle (`fetchSiteChrome`: nav, cookie banner, site settings, analytics, 404 copy) in parallel with the locale check. | Fetches it (`fetchSiteChrome(locale)`) after `isAppLocale(locale)`: the bundle is per language, so its cache key needs a validated locale. |
+| Aspect                 | `main`                                                                                                                                                             | `variant/document-level`                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Where the locale lives | In the field. One document per page; translatable fields are `internationalizedArray*` (`[{ _key, language, value }]`).                                            | In the document. One document per language; every translatable document type (`TRANSLATABLE_SCHEMA_TYPES` in `studio/sanity.config.ts`: `page`, `project`, `projectCategory`, `work`, `home`, `siteSettings`, `siteNav`, `errorSettings`, `siteCookieBanner`) has a `language` string field (`readOnly`, `hidden`, initial value `siteLanguageSettings.defaultLanguageId`) set by the plugin — **never edit it manually**. Content fields are plain (`string`, `richText`, `richTextMedia`). |
+| Studio plugin          | `sanity-plugin-internationalized-array`, languages from `studio/config/sync/internationalizedArrayLanguages.ts`.                                                   | `@sanity/document-internationalization`, languages from `studio/config/sync/supportedLanguages.ts`; translations are linked through `translation.metadata` documents.                                                                                                                                                                                                                                                                                                                        |
+| GROQ                   | No locale parameter; singletons by type and `_id` (`*[_type == "siteSettings" && _id == "siteSettings"][0]`). The "never filter locale in GROQ" rule applies here. | Queries select the document for the route's language and take `$locale` (`*[_type == "siteSettings" && language == $locale][0]`). Selecting by `language` is the design here, not the anti-pattern.                                                                                                                                                                                                                                                                                          |
+| Render-time resolution | Every translatable field through `sanityLocalizedText.ts` (`pickLocalizedString` / `pickLocalizedPortableTextBlocks` / `pickLocalizedValue`).                      | Fields already hold the route's language; render them directly. Only `resolveLinkLabel` still resolves localized arrays: a dataset shared with `main` holds main-shaped documents a link can point at.                                                                                                                                                                                                                                                                                       |
+| Shared singletons      | `siteLanguageSettings` (both branches) and `siteAnalyticsSettings` are global singletons addressed by `_id`.                                                       | Same.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Layout chrome          | `app/[locale]/layout.tsx` fetches the chrome bundle (`fetchSiteChrome`: nav, cookie banner, site settings, analytics, 404 copy) in parallel with the locale check. | Fetches it (`fetchSiteChrome(locale)`) after `isAppLocale(locale)`: the bundle is per language, so its cache key needs a validated locale.                                                                                                                                                                                                                                                                                                                                                   |
 
 Everything else — `page`/`project`/`projectCategory`/`work`, all four `module.*` schemas, all four web renderers under `web/src/components/modules/`, flat `queries/components/modules/<name>.ts` with the barrel, the route paths from `queries/snippets/routePath.ts` (a deleted or unpublished link target renders without a link), the derived `web/sanity/types.ts`, the wiring tooling in `packages/` (only the `scaffold-module` templates follow the branch's field types), and the inline-module set (`module.media` + `module.carousel` on both) — is the same on both branches. Treat a difference you find there as **drift to be reconciled**, not as intended divergence.
 

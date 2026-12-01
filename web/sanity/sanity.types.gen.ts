@@ -475,14 +475,14 @@ export type Project = {
   _updatedAt: string;
   _rev: string;
   title: InternationalizedArrayString;
+  slug: Slug;
+  body?: InternationalizedArrayRichTextMedia;
   titleMedia: ModuleMedia;
   categories?: Array<
     {
       _key: string;
     } & ProjectCategoryReference
   >;
-  slug: Slug;
-  body?: InternationalizedArrayRichTextMedia;
   seo?: SeoPage;
 };
 

@@ -1,38 +1,25 @@
 import { HomeIcon } from "@sanity/icons/Home";
-import { SearchIcon } from "@sanity/icons/Search";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 
 import { firstLocalizedLabel } from "../../utils/firstLocalizedLabel";
 import { modulesArrayField } from "../fields/modulesArrayField";
+import { PAGE_GROUPS } from "../fields/pageGroups";
 
 export const home = defineType({
   name: "home",
   title: "Home",
   type: "document",
   icon: HomeIcon,
-  groups: [
-    {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-    {
-      title: "SEO",
-      name: "seo",
-      icon: SearchIcon,
-    },
-  ],
+  groups: PAGE_GROUPS,
   fields: [
     {
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      group: "editorial",
+      group: "content",
       validation: (rule) => rule.required(),
     },
-
-    modulesArrayField({ group: "editorial" }),
+    modulesArrayField({ group: "content" }),
     {
       name: "seo",
       title: "SEO",

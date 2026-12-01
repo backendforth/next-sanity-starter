@@ -48,6 +48,7 @@ See **`config/structure/README.md`** for patterns.
 
 If the type is **routable** in the Next.js app:
 
+- Give it the page tabs: **`groups: PAGE_GROUPS`** (`fields/pageGroups.ts`): title, path and the page's content (modules, body) in `content`, then what only cards show, the `seo` field in `seo`, and list the fields in that order. Content is the default tab, so the Studio opens every page on it (AGENTS.md → "Studio forms and structure").
 - Add the type name to **`PAGE_REFERENCES`** in `schemas/constants/references.ts` if it should appear in internal links and content-ref lists (`LINK_REFERENCES` includes it).
 - Extend **`SLUG_BASED_DOCUMENT_TYPES`** in `config/presentation/conventions.ts` if the URL is `/:slug` from `slug.current`, or **`PREFIXED_SLUG_DOCUMENT_TYPES`** if it sits under `PROJECT_URL_PREFIX` (`/work/:slug`).
 - Update **`config/presentation/resolve.ts`** (`presentationMainDocuments`) if you need a route other than `/` or `/:slug`.

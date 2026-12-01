@@ -20,7 +20,7 @@ export const moduleTypes = [
 ];
 
 type ModulesArrayOptions = {
-  /** Sanity field group name (e.g. `editorial`, `site`). Omit to place in the default group. */
+  /** Sanity field group name (e.g. `content`). Omit to place it in no group. */
   group?: string;
 };
 

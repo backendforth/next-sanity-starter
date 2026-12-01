@@ -38,6 +38,16 @@ Before writing code:
 | `web/sanity/types.ts` | Names for the generated query types (`sanity.types.gen.ts`). Derived only. |
 | `web/src/i18n/` | Locale routing, fallback config, path utils. |
 
+## Studio forms and structure
+
+How documents edit and where editors find them. Without these rules a page opened on "All fields" in declaration order, long module lists folded after four items, and the lists mixed every language.
+
+1. **Fields in page order.** Title and path, then what the page shows in that order (modules, body); then what only cards or search engines see.
+2. **One default tab.** Page-like documents (`home`, `page`, `work`, `project`) use `PAGE_GROUPS` (`studio/schemas/fields/pageGroups.ts`): Content (`default: true`, modules included), SEO. A project adds tabs there (a background effects tab, say), not in one document. Every field of a page sits in exactly one tab, and the fields are declared in tab order.
+3. **Collapse sparingly.** Fieldsets group fields and start open; only a rarely used group with a clear title starts collapsed, never one with a required field. Arrays never collapse their items (`form.arrays.collapseItems.enabled: false` in `studio/sanity.config.ts`).
+4. **Modules: content first, presentation last.** A module's layout and display options follow its content fields.
+5. **Lists by language** (`variant/document-level` only). Every translatable type gets its structure item from `languageFolderItem` (`studio/config/structure/languageFolder.ts`): one entry per language, the default first, then "All languages". Collections list and create per language, sorted by their `ordering`; per-language singletons (`singleton: true`) open their document. New documents in a language use the `<type>-in-language` template (`studio/config/languageTemplates.ts`), which no Create menu offers. On `main` a document holds every language, so its lists stay one per type.
+
 ## The module pattern (the most important concept)
 
 A **module** is one content block. It exists as two halves that must always evolve together:
@@ -337,6 +347,7 @@ Both `main` and `variant/document-level` ship this file. The two branches have c
 | Render-time resolution | Every translatable field through `sanityLocalizedText.ts` (`pickLocalizedString` / `pickLocalizedPortableTextBlocks` / `pickLocalizedValue`). | Fields already hold the route's language; render them directly. Only `resolveLinkLabel` still resolves localized arrays: a dataset shared with `main` holds main-shaped documents a link can point at. |
 | Shared singletons | `siteLanguageSettings` (both branches) and `siteAnalyticsSettings` are global singletons addressed by `_id`. | Same. |
 | Layout chrome | `app/[locale]/layout.tsx` fetches the chrome bundle (`fetchSiteChrome`: nav, cookie banner, site settings, analytics, 404 copy) in parallel with the locale check. | Fetches it (`fetchSiteChrome(locale)`) after `isAppLocale(locale)`: the bundle is per language, so its cache key needs a validated locale. |
+| Studio structure | One list per type (`S.documentTypeList`). | A folder per language for every translatable type (`languageFolderItem`), see "Studio forms and structure". |
 
 Everything else — `page`/`project`/`projectCategory`/`work`, all four `module.*` schemas, all four web renderers under `web/src/components/modules/`, flat `queries/components/modules/<name>.ts` with the barrel, the route paths from `queries/snippets/routePath.ts` (a deleted or unpublished link target renders without a link), the derived `web/sanity/types.ts`, the wiring tooling in `packages/` (only the `scaffold-module` templates follow the branch's field types), and the inline-module set (`module.media` + `module.carousel` on both) — is the same on both branches. Treat a difference you find there as **drift to be reconciled**, not as intended divergence.
 

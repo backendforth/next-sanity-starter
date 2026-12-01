@@ -17,7 +17,6 @@ export const page = defineType({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      group: "content",
       validation: (rule) => rule.required(),
     },
     {
@@ -31,9 +30,8 @@ export const page = defineType({
         source: titleSlugSource,
       },
       validation: validatePageSlug,
-      group: "content",
     },
-    modulesArrayField({ group: "content" }),
+    modulesArrayField({ group: "modules" }),
     {
       name: "seo",
       title: "SEO",

@@ -32,30 +32,9 @@ export const link = defineType({
       validation: (rule) => rule.required(),
     },
     {
-      title: "Title",
-      name: "title",
-      type: "internationalizedArrayString",
-      description:
-        "Per-locale label. Optional for internal links — the referenced document title is used as fallback. Required for external and function links, except in rich text, where the marked text is the label.",
-      validation: (rule) =>
-        rule.custom((value, context) => {
-          /* A rich-text link annotation (stored under `markDefs`) is labelled by its text. */
-          if (context.path?.includes("markDefs")) {
-            return true;
-          }
-          const parent = context.parent as { type?: string } | undefined;
-          const t = parent?.type;
-          if (t === "external" || t === "function") {
-            const label = firstLocalizedLabel(value, "");
-            if (!label) {
-              return "Add a title in at least one language";
-            }
-          }
-          return true;
-        }),
-    },
-    {
       name: "reference",
+      title: "Page",
+      description: "A page, a project or the home page.",
       type: "reference",
       weak: true,
       to: [...LINK_REFERENCES],
@@ -90,13 +69,6 @@ export const link = defineType({
           .uri({ scheme: ["http", "https", "mailto", "tel"] }),
     },
     {
-      title: "Open in a new window?",
-      name: "blank",
-      type: "boolean",
-      hidden: ({ parent }) => parent?.type !== "external",
-      initialValue: true,
-    },
-    {
       name: "func",
       title: "Function",
       type: "linkFunctions",
@@ -109,6 +81,36 @@ export const link = defineType({
           }
           return true;
         }),
+    },
+    {
+      title: "Title",
+      name: "title",
+      type: "internationalizedArrayString",
+      description:
+        "Per-locale label. Optional for internal links — the referenced document title is used as fallback. Required for external and function links, except in rich text, where the marked text is the label.",
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          /* A rich-text link annotation (stored under `markDefs`) is labelled by its text. */
+          if (context.path?.includes("markDefs")) {
+            return true;
+          }
+          const parent = context.parent as { type?: string } | undefined;
+          const t = parent?.type;
+          if (t === "external" || t === "function") {
+            const label = firstLocalizedLabel(value, "");
+            if (!label) {
+              return "Add a title in at least one language";
+            }
+          }
+          return true;
+        }),
+    },
+    {
+      title: "Open in a new window?",
+      name: "blank",
+      type: "boolean",
+      hidden: ({ parent }) => parent?.type !== "external",
+      initialValue: true,
     },
   ],
   preview: {

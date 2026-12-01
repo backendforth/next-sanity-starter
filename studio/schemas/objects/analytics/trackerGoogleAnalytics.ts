@@ -9,6 +9,13 @@ export const trackerGoogleAnalytics = defineType({
   description:
     "Sends data to Google in the US. Some EU regulators have ruled specific GA setups unlawful. " +
     CONTROLLER_CHECKLIST,
+  fieldsets: [
+    {
+      name: "cookieBanner",
+      title: "Cookie banner",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: "enabled",
@@ -45,13 +52,15 @@ export const trackerGoogleAnalytics = defineType({
     }),
     defineField({
       name: "cookieBannerLabel",
+      fieldset: "cookieBanner",
       title: "Cookie banner label",
-      description: "Shown in cookie preferences for this provider.",
+      description: "The provider's name in the cookie preferences.",
       type: "string",
       initialValue: "Google Analytics",
     }),
     defineField({
       name: "cookieBannerDescription",
+      fieldset: "cookieBanner",
       title: "Cookie banner description",
       description:
         "Shown in every language. Empty = the default text in the visitor's language.",

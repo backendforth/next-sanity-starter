@@ -500,14 +500,6 @@
           },
           "optional": false
         },
-        "title": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "inline",
-            "name": "internationalizedArrayString"
-          },
-          "optional": true
-        },
         "reference": {
           "type": "objectAttribute",
           "value": {
@@ -540,18 +532,26 @@
           },
           "optional": true
         },
-        "blank": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "boolean"
-          },
-          "optional": true
-        },
         "func": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "linkFunctions"
+          },
+          "optional": true
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "internationalizedArrayString"
+          },
+          "optional": true
+        },
+        "blank": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
           },
           "optional": true
         }
@@ -2355,18 +2355,18 @@
           },
           "optional": true
         },
-        "allowUnmute": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "boolean"
-          },
-          "optional": true
-        },
         "caption": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "internationalizedArrayString"
+          },
+          "optional": true
+        },
+        "allowUnmute": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
           },
           "optional": true
         }
@@ -2441,19 +2441,19 @@
           },
           "optional": true
         },
-        "videoSettings": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "inline",
-            "name": "videoSettings"
-          },
-          "optional": true
-        },
         "caption": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "internationalizedArrayString"
+          },
+          "optional": true
+        },
+        "videoSettings": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "inline",
+            "name": "videoSettings"
           },
           "optional": true
         }

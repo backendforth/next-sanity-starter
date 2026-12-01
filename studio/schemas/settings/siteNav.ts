@@ -11,6 +11,8 @@ export const siteNav = defineType({
     {
       title: "Main Menu",
       name: "mainMenu",
+      description:
+        "The header menu in this order: links, the language switch and the theme toggle where you place them.",
       type: "array",
       of: [
         { type: "link" },
@@ -21,6 +23,8 @@ export const siteNav = defineType({
     {
       title: "Footer Menu",
       name: "footerMenu",
+      description:
+        "The footer's links, in this order, e.g. Imprint and Privacy Policy.",
       type: "array",
       of: [{ type: "link" }],
     },

@@ -6,14 +6,14 @@ import { firstLocalizedLabel } from "../../utils/firstLocalizedLabel";
 import { titleSlugSource } from "../../utils/titleSlugSource";
 import { validateSlug } from "../../utils/validateSlug";
 import { NEWEST_FIRST_SUGGESTIONS } from "../constants/references";
-import { PAGE_GROUPS } from "../fields/pageGroups";
+import { PROJECT_GROUPS } from "../fields/pageGroups";
 
 export const project = defineType({
   name: "project",
   title: "Project",
   type: "document",
   icon: CaseIcon,
-  groups: PAGE_GROUPS,
+  groups: PROJECT_GROUPS,
   fieldsets: [
     {
       name: "card",
@@ -27,7 +27,6 @@ export const project = defineType({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      group: "content",
       validation: (rule) => rule.required(),
     },
     {
@@ -41,19 +40,17 @@ export const project = defineType({
         source: titleSlugSource,
       },
       validation: validateSlug,
-      group: "content",
     },
     {
       name: "body",
-      title: "Body",
+      title: "Text",
       type: "internationalizedArrayRichTextMedia",
-      group: "content",
+      group: "text",
     },
     {
       name: "titleMedia",
       title: "Title media",
       type: "module.media",
-      group: "content",
       fieldset: "card",
       /* `module.media` checks its own type and asset fields. */
       validation: (rule) => rule.required(),
@@ -71,7 +68,6 @@ export const project = defineType({
           },
         },
       ],
-      group: "content",
       fieldset: "card",
     },
     {

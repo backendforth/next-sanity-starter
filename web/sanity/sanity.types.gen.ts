@@ -118,11 +118,11 @@ export type ProjectReference = {
 export type Link = {
   _type: "link";
   type: "internal" | "external" | "function";
-  title?: InternationalizedArrayString;
   reference?: HomeReference | PageReference | WorkReference | ProjectReference;
   url?: string;
-  blank?: boolean;
   func?: LinkFunctions;
+  title?: InternationalizedArrayString;
+  blank?: boolean;
 };
 
 export type InternationalizedArrayText = Array<
@@ -421,8 +421,8 @@ export type MediaVideoLoop = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  allowUnmute?: boolean;
   caption?: InternationalizedArrayString;
+  allowUnmute?: boolean;
 };
 
 export type MediaVideo = {
@@ -435,8 +435,8 @@ export type MediaVideo = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  videoSettings?: VideoSettings;
   caption?: InternationalizedArrayString;
+  videoSettings?: VideoSettings;
 };
 
 export type MediaImage = {
@@ -1274,15 +1274,15 @@ export type HomeQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkInternal";
                       resolvedReference:
                         | {
@@ -1303,32 +1303,32 @@ export type HomeQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func: {
                         key: "open-cookie-preferences";
                       } | null;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkFunction";
                     }
                   | {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url: string | null;
-                      blank: boolean | null;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank: boolean | null;
                       linkType: "linkExternal";
                     }
                 > | null;
@@ -1837,15 +1837,15 @@ export type PageBySlugQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkInternal";
                       resolvedReference:
                         | {
@@ -1866,32 +1866,32 @@ export type PageBySlugQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func: {
                         key: "open-cookie-preferences";
                       } | null;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkFunction";
                     }
                   | {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url: string | null;
-                      blank: boolean | null;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank: boolean | null;
                       linkType: "linkExternal";
                     }
                 > | null;
@@ -2133,15 +2133,15 @@ export type ProjectBySlugQueryResult = {
                 _key: string;
                 _type: "link";
                 type: "external" | "function" | "internal";
-                title: InternationalizedArrayString | null;
                 reference?:
                   | HomeReference
                   | PageReference
                   | ProjectReference
                   | WorkReference;
                 url?: string;
-                blank?: boolean;
                 func?: LinkFunctions;
+                title: InternationalizedArrayString | null;
+                blank?: boolean;
                 linkType: "linkInternal";
                 resolvedReference:
                   | {
@@ -2162,32 +2162,32 @@ export type ProjectBySlugQueryResult = {
                 _key: string;
                 _type: "link";
                 type: "external" | "function" | "internal";
-                title: InternationalizedArrayString | null;
                 reference?:
                   | HomeReference
                   | PageReference
                   | ProjectReference
                   | WorkReference;
                 url?: string;
-                blank?: boolean;
                 func: {
                   key: "open-cookie-preferences";
                 } | null;
+                title: InternationalizedArrayString | null;
+                blank?: boolean;
                 linkType: "linkFunction";
               }
             | {
                 _key: string;
                 _type: "link";
                 type: "external" | "function" | "internal";
-                title: InternationalizedArrayString | null;
                 reference?:
                   | HomeReference
                   | PageReference
                   | ProjectReference
                   | WorkReference;
                 url: string | null;
-                blank: boolean | null;
                 func?: LinkFunctions;
+                title: InternationalizedArrayString | null;
+                blank: boolean | null;
                 linkType: "linkExternal";
               }
           > | null;
@@ -2694,15 +2694,15 @@ export type WorkQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkInternal";
                       resolvedReference:
                         | {
@@ -2723,32 +2723,32 @@ export type WorkQueryResult = {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url?: string;
-                      blank?: boolean;
                       func: {
                         key: "open-cookie-preferences";
                       } | null;
+                      title: InternationalizedArrayString | null;
+                      blank?: boolean;
                       linkType: "linkFunction";
                     }
                   | {
                       _key: string;
                       _type: "link";
                       type: "external" | "function" | "internal";
-                      title: InternationalizedArrayString | null;
                       reference?:
                         | HomeReference
                         | PageReference
                         | ProjectReference
                         | WorkReference;
                       url: string | null;
-                      blank: boolean | null;
                       func?: LinkFunctions;
+                      title: InternationalizedArrayString | null;
+                      blank: boolean | null;
                       linkType: "linkExternal";
                     }
                 > | null;
@@ -3239,15 +3239,15 @@ export type SiteChromeQueryResult = {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: InternationalizedArrayString | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url?: string;
-              blank?: boolean;
               func?: LinkFunctions;
+              title: InternationalizedArrayString | null;
+              blank?: boolean;
               linkType: "linkInternal";
               resolvedReference:
                 | {
@@ -3268,32 +3268,32 @@ export type SiteChromeQueryResult = {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: InternationalizedArrayString | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url?: string;
-              blank?: boolean;
               func: {
                 key: "open-cookie-preferences";
               } | null;
+              title: InternationalizedArrayString | null;
+              blank?: boolean;
               linkType: "linkFunction";
             }
           | {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: InternationalizedArrayString | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url: string | null;
-              blank: boolean | null;
               func?: LinkFunctions;
+              title: InternationalizedArrayString | null;
+              blank: boolean | null;
               linkType: "linkExternal";
             }
         > | null;

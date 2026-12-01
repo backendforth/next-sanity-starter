@@ -8,6 +8,13 @@ export const trackerMatomo = defineType({
   type: "object",
   description:
     "Self-hosted — you are the controller and there is no third-party transfer. Set IP anonymisation and a retention period in Matomo, and name it in your privacy policy.",
+  fieldsets: [
+    {
+      name: "cookieBanner",
+      title: "Cookie banner",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: "enabled",
@@ -26,6 +33,8 @@ export const trackerMatomo = defineType({
     defineField({
       name: "siteId",
       title: "Site ID",
+      description:
+        "Matomo → Administration → Websites → Manage: the ID of this site.",
       type: "string",
       validation: (rule) => rule.custom(requiredWhenEnabled("Site ID")),
     }),
@@ -38,12 +47,15 @@ export const trackerMatomo = defineType({
     }),
     defineField({
       name: "cookieBannerLabel",
+      fieldset: "cookieBanner",
       title: "Cookie banner label",
+      description: "The provider's name in the cookie preferences.",
       type: "string",
       initialValue: "Matomo",
     }),
     defineField({
       name: "cookieBannerDescription",
+      fieldset: "cookieBanner",
       title: "Cookie banner description",
       description:
         "Shown in every language. Empty = the default text in the visitor's language.",

@@ -1,7 +1,7 @@
 import { ImageIcon } from "@sanity/icons/Image";
 import { PlayIcon } from "@sanity/icons/Play";
 import { defineType, type PreviewValue } from "sanity";
-
+import { firstLocalizedLabel } from "../../../utils/firstLocalizedLabel";
 import { getDurationString } from "../../../utils/helpers";
 
 /** Whether a `mux.video` value has an uploaded asset. */
@@ -13,6 +13,8 @@ export const moduleMedia = defineType({
   title: "Media",
   name: "module.media",
   type: "object",
+  description:
+    "An image, a Mux video or a silent loop, with an optional caption.",
   icon: ImageIcon,
   fields: [
     {
@@ -96,6 +98,9 @@ export const moduleMedia = defineType({
       loopPoster: "videoLoopContent.poster",
       loopTracks: "videoLoopContent.video.asset.data.tracks",
       loopDuration: "videoLoopContent.video.asset.data.duration",
+      imageCaption: "imageContent.caption",
+      videoCaption: "videoContent.caption",
+      loopCaption: "videoLoopContent.caption",
     },
     prepare(selection) {
       const {
@@ -109,6 +114,9 @@ export const moduleMedia = defineType({
         loopPoster,
         loopTracks,
         loopDuration,
+        imageCaption,
+        videoCaption,
+        loopCaption,
       } = selection;
 
       const isVideo = type === "video";
@@ -132,28 +140,33 @@ export const moduleMedia = defineType({
         ? (videoTrack as { max_height?: number }).max_height
         : undefined;
 
-      /** Main line: filename (image), “Video”, or “Loop”. Kicker “Media” comes from `moduleRowPreview("Media")`. */
-      let mainTitle: string;
-      if (isLoop) {
-        mainTitle = "Loop";
-      } else if (isVideo) {
-        mainTitle = "Video";
-      } else if (filename && String(filename).trim()) {
-        mainTitle = String(filename);
-      } else {
-        mainTitle = "Image";
-      }
+      /* Title: the caption, else the image's filename, else the kind. Subtitle: the kind and its
+       * size (AGENTS.md → "Studio forms and structure", rule 9). The kicker "Media" comes from
+       * `moduleRowPreview("Media")`. */
+      const kind = isLoop ? "Loop" : isVideo ? "Video" : "Image";
+      const caption = isLoop
+        ? loopCaption
+        : isVideo
+          ? videoCaption
+          : imageCaption;
+      const fileLabel =
+        typeof filename === "string" && filename.trim()
+          ? filename.trim()
+          : kind;
+      const mainTitle = firstLocalizedLabel(
+        caption,
+        isVideo || isLoop ? kind : fileLabel,
+      );
 
-      let subtitle: string | undefined;
+      let detail: string | undefined;
       if (isVideo || isLoop) {
-        subtitle = videoTrack
+        detail = videoTrack
           ? `${durationString} · ${videoWidth}px × ${videoHeight}px`
           : durationString || undefined;
       } else if (dimensions && filename) {
-        subtitle = `${dimensions.width}px × ${dimensions.height}px`;
-      } else {
-        subtitle = undefined;
+        detail = `${dimensions.width}px × ${dimensions.height}px`;
       }
+      const subtitle = detail ? `${kind} · ${detail}` : kind;
 
       type PreviewMedia = NonNullable<PreviewValue["media"]>;
       let media: PreviewMedia = ImageIcon as PreviewMedia;

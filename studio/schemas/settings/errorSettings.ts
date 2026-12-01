@@ -1,5 +1,4 @@
 import { ErrorOutlineIcon } from "@sanity/icons/ErrorOutline";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 
 export const errorSettings = defineType({
@@ -7,27 +6,19 @@ export const errorSettings = defineType({
   title: "Error pages",
   type: "document",
   icon: ErrorOutlineIcon,
-  groups: [
-    {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-  ],
   fields: [
     {
       name: "notFoundTitle",
       title: "404 — Title",
+      description: "The heading of the page a missing address shows.",
       type: "internationalizedArrayString",
-      group: "editorial",
       validation: (rule) => rule.required(),
     },
     {
       name: "notFoundBody",
       title: "404 — Body",
       type: "internationalizedArrayRichText",
-      description: "Basic rich text (no media modules).",
-      group: "editorial",
+      description: "The text under it, e.g. where to go instead.",
     },
   ],
   preview: {

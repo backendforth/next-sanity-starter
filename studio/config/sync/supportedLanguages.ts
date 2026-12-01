@@ -3,6 +3,7 @@ import {
   normalizeSiteLanguages,
   SITE_LANGUAGES_PROJECTION,
   type SiteLanguage,
+  type SiteLanguages,
   type SiteLanguagesDocument,
 } from "@repo/site-languages";
 import type { SanityClient } from "sanity";
@@ -45,6 +46,18 @@ export async function supportedLanguagesFromClient(
   }
 }
 
+/** The languages with the default one first: `defaultLanguageId` when it is one of them. */
+function languagesDefaultFirst(doc: SiteLanguagesDocument): SiteLanguages {
+  const languages = normalizeSiteLanguages(doc);
+  const id = doc?.defaultLanguageId?.trim();
+  const defaultLanguage =
+    languages.find((language) => language.id === id) ?? languages[0];
+  return [
+    defaultLanguage,
+    ...languages.filter((language) => language !== defaultLanguage),
+  ];
+}
+
 /**
  * The language a document starts in when it is created outside the translation menu:
  * `defaultLanguageId` when it is one of the languages, else the first language.
@@ -52,15 +65,20 @@ export async function supportedLanguagesFromClient(
 export async function defaultLanguageFromClient(
   client: SanityClient,
 ): Promise<string> {
+  return (await structureLanguagesFromClient(client))[0].id;
+}
+
+/**
+ * The languages in the order the Studio structure lists them (`structure/languageFolder.ts`):
+ * the default language first, then the others as `siteLanguageSettings` orders them.
+ */
+export async function structureLanguagesFromClient(
+  client: SanityClient,
+): Promise<SiteLanguages> {
   try {
-    const doc = await fetchSettings(client);
-    const languages = normalizeSiteLanguages(doc);
-    const id = doc?.defaultLanguageId?.trim();
-    return (
-      languages.find((language) => language.id === id)?.id ?? languages[0].id
-    );
+    return languagesDefaultFirst(await fetchSettings(client));
   } catch (err) {
     console.error("[supportedLanguages] fetch failed:", err);
-    return FALLBACK_SITE_LANGUAGES[0].id;
+    return [...FALLBACK_SITE_LANGUAGES];
   }
 }

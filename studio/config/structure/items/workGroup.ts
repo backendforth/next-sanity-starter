@@ -1,12 +1,18 @@
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
 import { projectCategoriesStructureItem } from "./projectCategories";
 import { projectsStructureItem } from "./projects";
 import { workStructureItem } from "./work";
 
 /** Work landing + project documents — same pattern as the Settings group. */
-export function workGroupStructureItem(S: StructureBuilder) {
+export function workGroupStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
   return S.listItem()
     .title("Work")
     .icon(ThLargeIcon)
@@ -15,9 +21,9 @@ export function workGroupStructureItem(S: StructureBuilder) {
       S.list()
         .title("Work")
         .items([
-          workStructureItem(S),
-          projectsStructureItem(S),
-          projectCategoriesStructureItem(S),
+          workStructureItem(S, context),
+          projectsStructureItem(S, context),
+          projectCategoriesStructureItem(S, context),
         ]),
     );
 }

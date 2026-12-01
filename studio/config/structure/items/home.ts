@@ -1,10 +1,20 @@
 import { HomeIcon } from "@sanity/icons/Home";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function homeStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Home")
-    .icon(HomeIcon)
-    .id("home")
-    .child(S.documentTypeList("home").title("Home"));
+import { languageFolderItem } from "../languageFolder";
+
+/** Home (`home`): one document per language, each opened from its language. */
+export function homeStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "home",
+    title: "Home",
+    icon: HomeIcon,
+    singleton: true,
+  });
 }

@@ -46,7 +46,8 @@ export function singletonTypesWithRole(
  * reference input: the site reads one document of the type (per language, where the type is
  * translatable), and the structure is where that one is managed. The registered singletons
  * (`SINGLETON_DEFINITIONS`) never reach this filter: the Studio leaves their templates out of
- * every menu. The per-language ones keep the defaults, whose id is the schema type.
+ * every menu. The per-language ones keep the defaults, whose id is the schema type; the structure
+ * creates them per language (`structure/languageFolder.ts`).
  */
 export function isSingletonTemplate(templateId: string): boolean {
   return SINGLETON_SCHEMA_TYPES.has(templateId);

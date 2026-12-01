@@ -1,11 +1,20 @@
 import { TagIcon } from "@sanity/icons/Tag";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function projectCategoriesStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Categories")
-    .icon(TagIcon)
-    .schemaType("projectCategory")
-    .showCount()
-    .child(S.documentTypeList("projectCategory").title("Project categories"));
+import { languageFolderItem } from "../languageFolder";
+
+/** Project categories (`projectCategory`), per language and by title. */
+export function projectCategoriesStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "projectCategory",
+    title: "Categories",
+    icon: TagIcon,
+    ordering: [{ field: "title", direction: "asc" }],
+  });
 }

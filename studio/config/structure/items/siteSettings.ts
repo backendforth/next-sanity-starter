@@ -1,10 +1,20 @@
 import { CogIcon } from "@sanity/icons/Cog";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function siteSettingsStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Settings")
-    .icon(CogIcon)
-    .id("site-settings")
-    .child(S.documentTypeList("siteSettings").title("Settings"));
+import { languageFolderItem } from "../languageFolder";
+
+export function siteSettingsStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "siteSettings",
+    title: "Settings",
+    icon: CogIcon,
+    id: "site-settings",
+    singleton: true,
+  });
 }

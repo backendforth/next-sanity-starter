@@ -5,7 +5,7 @@ Schema types are defined with `defineType` from `sanity` and grouped in folders 
 ## 1. Create the type
 
 - **Document** — `type: "document"`, unique `_id` per document (e.g. `schemas/documents/page.ts`).
-- **Singleton** — still `type: "document"`. A global singleton has a fixed id: it is registered with the Studio's singletons API (`SINGLETON_DEFINITIONS` in `config/singletons.ts`), and structure opens it with `S.listItem().singleton("siteLanguageSettings")`. A per-language singleton such as `home` (`schemas/singletons/home.ts`) has one document per language; list it with `S.documentTypeList` and add it to `SINGLETON_PREVIEW_ROLE` in `config/singletons.ts` for its Web Preview role and to keep it out of the Create menus.
+- **Singleton** — still `type: "document"`. A global singleton has a fixed id: it is registered with the Studio's singletons API (`SINGLETON_DEFINITIONS` in `config/singletons.ts`), and structure opens it with `S.listItem().singleton("siteLanguageSettings")`. A per-language singleton such as `home` (`schemas/singletons/home.ts`) has one document per language; list it with `languageFolderItem(S, context, { type, …, singleton: true })` (`config/structure/languageFolder.ts`) and add it to `SINGLETON_PREVIEW_ROLE` in `config/singletons.ts` for its Web Preview role and to keep it out of the Create menus.
 - **Object** — `type: "object"` for nested blocks, modules, SEO objects, links (`schemas/objects/...`).
 - **Root-level types** that are not documents (e.g. shared defs) follow the same `defineType` pattern.
 
@@ -39,7 +39,7 @@ CI fails if `pnpm generate` produces a diff. The web app has no hand-written San
 
 The sidebar does **not** read `schemaTypes`. Add an entry under **`config/structure/`**:
 
-- New file `config/structure/items/myPage.ts` that exports e.g. `myPageStructureItem(S)` using `S.documentTypeList("myPage")` (a per-language singleton too) or `S.listItem().singleton("myPage")` for a global singleton.
+- New file `config/structure/items/myPage.ts` that exports e.g. `myPageStructureItem(S, context)` returning `languageFolderItem(S, context, { type: "myPage", … })` for a translatable type (`singleton: true` for one document per language), or `S.listItem().singleton("myPage")` for a global singleton.
 - Import that item in **`config/structure/index.ts`** and add it to the `.items([...])` array (or under Settings).
 
 See **`config/structure/README.md`** for patterns.

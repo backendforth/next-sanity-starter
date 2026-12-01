@@ -1,10 +1,21 @@
 import { ThLargeIcon } from "@sanity/icons/ThLarge";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function workStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Work")
-    .icon(ThLargeIcon)
-    .id("work")
-    .child(S.documentTypeList("work").title("Work"));
+import { languageFolderItem } from "../languageFolder";
+
+/** The work landing (`work`): one document per language, each opened from its language. */
+export function workStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "work",
+    title: "Work",
+    icon: ThLargeIcon,
+    id: "work",
+    singleton: true,
+  });
 }

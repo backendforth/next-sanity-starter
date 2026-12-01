@@ -11,13 +11,13 @@ import { siteNavStructureItem } from "./items/siteNav";
 import { siteSettingsStructureItem } from "./items/siteSettings";
 import { workGroupStructureItem } from "./items/workGroup";
 
-export const structure: StructureResolver = (S) =>
+export const structure: StructureResolver = (S, context) =>
   S.list()
     .title("Content")
     .items([
-      homeStructureItem(S),
-      workGroupStructureItem(S),
-      pagesStructureItem(S),
+      homeStructureItem(S, context),
+      workGroupStructureItem(S, context),
+      pagesStructureItem(S, context),
       S.divider(),
       S.listItem()
         .title("Settings")
@@ -27,10 +27,10 @@ export const structure: StructureResolver = (S) =>
             .title("Settings")
             .items([
               siteLanguageSettingsStructureItem(S),
-              siteSettingsStructureItem(S),
-              siteNavStructureItem(S),
-              errorSettingsStructureItem(S),
-              siteCookieBannerStructureItem(S),
+              siteSettingsStructureItem(S, context),
+              siteNavStructureItem(S, context),
+              errorSettingsStructureItem(S, context),
+              siteCookieBannerStructureItem(S, context),
               siteAnalyticsSettingsStructureItem(S),
             ]),
         ),

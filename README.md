@@ -72,7 +72,7 @@ A pnpm workspace with two apps and four shared packages.
 
 ## Requirements
 
-- Node.js 22.12 or newer. `.nvmrc` pins 22.
+- Node.js 22.22.3 or newer (`postcss-calc` sets the floor). `.nvmrc` pins 22.
 - pnpm 10. The root `package.json` pins the exact version under `packageManager`.
 - A Sanity project, created at [sanity.io/manage](https://www.sanity.io/manage).
 - Optional: a [Mux](https://www.mux.com) account for video, a [Netlify](https://www.netlify.com) account for hosting.

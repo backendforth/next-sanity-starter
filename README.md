@@ -46,10 +46,10 @@ This README takes you from a fresh clone to a site in production. Read it in ord
 
 The starter has two branches. They share every document type, module, query and component and differ in one thing: where a translation lives.
 
-| Branch | Translations | Pick it when |
-|---|---|---|
-| [`main`](../../tree/main) | **Per field.** One document per page, every translatable field holds all languages (`sanity-plugin-internationalized-array`). | All languages share one structure: same slug, same modules. |
-| [`variant/document-level`](../../tree/variant/document-level) | **Per document.** One document per language, linked as translations (`@sanity/document-internationalization`). | Languages differ: own slugs, own modules, own SEO. |
+| Branch                                                        | Translations                                                                                                                  | Pick it when                                                |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| [`main`](../../tree/main)                                     | **Per field.** One document per page, every translatable field holds all languages (`sanity-plugin-internationalized-array`). | All languages share one structure: same slug, same modules. |
+| [`variant/document-level`](../../tree/variant/document-level) | **Per document.** One document per language, linked as translations (`@sanity/document-internationalization`).                | Languages differ: own slugs, own modules, own SEO.          |
 
 [`AGENTS.md`](AGENTS.md) → "Branch-specific notes" lists every difference.
 
@@ -59,14 +59,14 @@ The starter has two branches. They share every document type, module, query and 
 
 A pnpm workspace with two apps and four shared packages.
 
-| Path | What it is |
-|---|---|
-| `web/` | The Next.js site |
-| `studio/` | The Sanity Studio: schema, structure, migrations, scripts |
+| Path                               | What it is                                                                        |
+| ---------------------------------- | --------------------------------------------------------------------------------- |
+| `web/`                             | The Next.js site                                                                  |
+| `studio/`                          | The Sanity Studio: schema, structure, migrations, scripts                         |
 | `packages/sanity-dataset-resolve/` | Picks the dataset for site and Studio, and decides whether a deploy is production |
-| `packages/site-languages/` | Language rules shared by site and Studio |
-| `packages/scaffold-module/` | `pnpm gen:module` |
-| `packages/check-wiring/` | `pnpm check:wiring` and `pnpm check:typegen`, both run in CI |
+| `packages/site-languages/`         | Language rules shared by site and Studio                                          |
+| `packages/scaffold-module/`        | `pnpm gen:module`                                                                 |
+| `packages/check-wiring/`           | `pnpm check:wiring` and `pnpm check:typegen`, both run in CI                      |
 
 ---
 
@@ -82,31 +82,38 @@ A pnpm workspace with two apps and four shared packages.
 ## Local setup
 
 1. Clone and install.
+
    ```bash
    git clone <your-fork>.git my-site
    cd my-site
    pnpm install
    ```
 2. Copy the env files and set `SANITY_STUDIO_PROJECT_ID` in both. It is the only value local work needs.
+
    ```bash
    cp web/.env.example web/.env.local
    cp studio/.env.example studio/.env
    ```
 3. Log in to Sanity. The CLI commands in this README use that login.
+
    ```bash
    pnpm --filter studio exec sanity login
    ```
 4. Create a `development` dataset. Local runs use it, so you never edit production while you work. Without it they fall back to `production`.
+
    ```bash
    pnpm --filter studio exec sanity datasets create development
    ```
 5. Allow the local origins in Sanity's CORS settings (sanity.io/manage → your project → API → CORS origins). New projects usually list the Studio already.
+
    ```bash
    pnpm --filter studio exec sanity cors add http://localhost:3333 --credentials
    pnpm --filter studio exec sanity cors add http://localhost:3000 --credentials
    ```
+
    The Studio needs its origin to log you in. The site needs its origin for live updates, and credentials because preview sends a token from the browser.
 6. Start site and Studio.
+
    ```bash
    pnpm dev    # site on http://localhost:3000, Studio on http://localhost:3333
    ```
@@ -124,17 +131,17 @@ A pnpm workspace with two apps and four shared packages.
 
 ### Content model
 
-| Studio item | Document type | What it holds |
-|---|---|---|
-| Home, Work | `home`, `work` | The site root and the `/work` landing page |
-| Pages | `page` | Pages at `/<slug>` |
-| Work → Projects, Categories | `project`, `projectCategory` | Projects at `/work/<slug>`; categories filter project lists |
-| Settings → Settings | `siteSettings` | Site title, SEO defaults, favicon |
-| Settings → Navigation | `siteNav` | Main and footer menu, language switch, theme toggle |
-| Settings → Error pages | `errorSettings` | Text of the 404 page |
-| Settings → Cookie Banner | `siteCookieBanner` | Banner and preferences text, consent sections, privacy link |
-| Settings → Analytics & Tracking | `siteAnalyticsSettings` | Trackers, loading mode, cookie banner switch |
-| Settings → Site languages | `siteLanguageSettings` | Available languages, the order of the language switch and the default |
+| Studio item                     | Document type                | What it holds                                                         |
+| ------------------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| Home, Work                      | `home`, `work`               | The site root and the `/work` landing page                            |
+| Pages                           | `page`                       | Pages at `/<slug>`                                                    |
+| Work → Projects, Categories     | `project`, `projectCategory` | Projects at `/work/<slug>`; categories filter project lists           |
+| Settings → Settings             | `siteSettings`               | Site title, SEO defaults, favicon                                     |
+| Settings → Navigation           | `siteNav`                    | Main and footer menu, language switch, theme toggle                   |
+| Settings → Error pages          | `errorSettings`              | Text of the 404 page                                                  |
+| Settings → Cookie Banner        | `siteCookieBanner`           | Banner and preferences text, consent sections, privacy link           |
+| Settings → Analytics & Tracking | `siteAnalyticsSettings`      | Trackers, loading mode, cookie banner switch                          |
+| Settings → Site languages       | `siteLanguageSettings`       | Available languages, the order of the language switch and the default |
 
 Links in menus and rich text point at a home, page, work or project document, an external URL, or the `open-cookie-preferences` function.
 
@@ -142,11 +149,11 @@ Links in menus and rich text point at a home, page, work or project document, an
 
 Home, Work and every page render a list of modules. Rich text, such as a project's body, can embed the media and carousel modules. Four modules ship with the starter:
 
-| Module | Renders |
-|---|---|
-| `module.text` | Heading and rich text |
-| `module.media` | Image, video or background loop, with caption |
-| `module.carousel` | Slides of `module.media`, optional thumbnails |
+| Module               | Renders                                                        |
+| -------------------- | -------------------------------------------------------------- |
+| `module.text`        | Heading and rich text                                          |
+| `module.media`       | Image, video or background loop, with caption                  |
+| `module.carousel`    | Slides of `module.media`, optional thumbnails                  |
 | `module.contentRefs` | A list of pages or projects; project lists can filter and sort |
 
 A module is a Studio schema plus a React component, registered in eight places. `pnpm gen:module` does all of it:
@@ -188,8 +195,8 @@ On Netlify you set the dataset per site and deploy context, see [Dataset per sit
 
 Routes render statically, and every Sanity read is cached under a tag per document type. A publish reaches visitors in one of two ways:
 
-| | With the revalidate webhook | Without it |
-|---|---|---|
+|            | With the revalidate webhook                                                                      | Without it                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | On publish | Sanity calls `/api/revalidate`, which expires the matching tags. The next request renders fresh. | `SanityLive` refreshes the tags while a visitor has the site open. A publish while nobody is on the site stays invisible until the next publish reaches an open tab, or the next deploy. |
 
 Production needs the webhook. [Revalidate webhook](#revalidate-webhook) sets it up.
@@ -228,24 +235,24 @@ Local values go into `web/.env.local` and `studio/.env`, deployed ones into each
 
 **Build** marks a value that is written into the code when the app builds: a change needs a new deploy. Every `SANITY_STUDIO_*` value ends up in the public Studio bundle, so never give a token or secret that prefix.
 
-| App | Variable | Needed | Purpose |
-|---|---|---|---|
-| both | `SANITY_STUDIO_PROJECT_ID` | always | Sanity project id. Build |
-| both | `SANITY_STUDIO_DATASET` | no | Fixes the dataset, see [Datasets](#datasets). Build |
-| both | `SANITY_STUDIO_DEPLOYMENT_TARGET` | no | Dataset order when no dataset is set. On the site it also decides whether the deploy counts as production for `robots.txt` and canonical URLs. Build |
-| both | `SANITY_STUDIO_DATASET_DEVELOPMENT`, `SANITY_STUDIO_DATASET_PRODUCTION` | no | Only if your datasets have other names |
-| site | `SANITY_API_READ_TOKEN` | for preview | Viewer token for Draft Mode and Presentation. Secret |
-| site | `SANITY_REVALIDATE_SECRET` | production | Verifies the [revalidate webhook](#revalidate-webhook). Production context only, empty locally. Secret |
-| site | `NEXT_PUBLIC_SANITY_STUDIO_URL` | production | The Studio's URL, default `http://localhost:3333`. Build |
-| site | `NEXT_PUBLIC_SITE_URL` | no | Canonical origin. Unset, the host's own URL on Netlify and Vercel. Build |
-| site | `CSP_ANALYTICS_ORIGINS` | no | Origins of self-hosted trackers, comma-separated. Build |
-| site | `SANITY_USE_CDN` | no | `true` or `false` forces the Sanity API CDN on or off. Default: on in production |
-| Studio | `SANITY_STUDIO_PREVIEW_ORIGIN` | production | The site's origin for Presentation, default `http://localhost:3000` |
-| Studio | `SANITY_STUDIO_WEB_PREVIEW_ORIGINS` | no | More origins Presentation may open, comma-separated |
-| Studio | `SANITY_STUDIO_HOSTING_URL` | Netlify | The Studio's own URL. Default: the Netlify site's URL |
-| Studio | `SANITY_STUDIO_APP_ID` | Sanity Hosting | The app id the first `pnpm studio:deploy` prints |
-| Studio | `SANITY_AUTH_TOKEN` | no | Token with the Deploy Studio role on the Netlify Studio site: production deploys register the Studio. Secret |
-| Studio | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET` | no | Only for the one-off `pnpm mux:migrate-assets` script. Secret |
+| App    | Variable                                                                | Needed         | Purpose                                                                                                                                              |
+| ------ | ----------------------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| both   | `SANITY_STUDIO_PROJECT_ID`                                              | always         | Sanity project id. Build                                                                                                                             |
+| both   | `SANITY_STUDIO_DATASET`                                                 | no             | Fixes the dataset, see [Datasets](#datasets). Build                                                                                                  |
+| both   | `SANITY_STUDIO_DEPLOYMENT_TARGET`                                       | no             | Dataset order when no dataset is set. On the site it also decides whether the deploy counts as production for `robots.txt` and canonical URLs. Build |
+| both   | `SANITY_STUDIO_DATASET_DEVELOPMENT`, `SANITY_STUDIO_DATASET_PRODUCTION` | no             | Only if your datasets have other names                                                                                                               |
+| site   | `SANITY_API_READ_TOKEN`                                                 | for preview    | Viewer token for Draft Mode and Presentation. Secret                                                                                                 |
+| site   | `SANITY_REVALIDATE_SECRET`                                              | production     | Verifies the [revalidate webhook](#revalidate-webhook). Production context only, empty locally. Secret                                               |
+| site   | `NEXT_PUBLIC_SANITY_STUDIO_URL`                                         | production     | The Studio's URL, default `http://localhost:3333`. Build                                                                                             |
+| site   | `NEXT_PUBLIC_SITE_URL`                                                  | no             | Canonical origin. Unset, the host's own URL on Netlify and Vercel. Build                                                                             |
+| site   | `CSP_ANALYTICS_ORIGINS`                                                 | no             | Origins of self-hosted trackers, comma-separated. Build                                                                                              |
+| site   | `SANITY_USE_CDN`                                                        | no             | `true` or `false` forces the Sanity API CDN on or off. Default: on in production                                                                     |
+| Studio | `SANITY_STUDIO_PREVIEW_ORIGIN`                                          | production     | The site's origin for Presentation, default `http://localhost:3000`                                                                                  |
+| Studio | `SANITY_STUDIO_WEB_PREVIEW_ORIGINS`                                     | no             | More origins Presentation may open, comma-separated                                                                                                  |
+| Studio | `SANITY_STUDIO_HOSTING_URL`                                             | Netlify        | The Studio's own URL. Default: the Netlify site's URL                                                                                                |
+| Studio | `SANITY_STUDIO_APP_ID`                                                  | Sanity Hosting | The app id the first `pnpm studio:deploy` prints                                                                                                     |
+| Studio | `SANITY_AUTH_TOKEN`                                                     | no             | Token with the Deploy Studio role on the Netlify Studio site: production deploys register the Studio. Secret                                         |
+| Studio | `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`                                      | no             | Only for the one-off `pnpm mux:migrate-assets` script. Secret                                                                                        |
 
 ---
 
@@ -304,11 +311,11 @@ Every run makes a new secret. Generate it once, paste it into Netlify (step 2) a
 1. Open the web site on Netlify → **Site configuration → Environment variables → Add a variable → Add a single variable**.
 2. Fill in:
 
-   | Field | Value |
-   |---|---|
-   | Key | `SANITY_REVALIDATE_SECRET` |
-   | Secret | tick **Contains secret values** if Netlify offers it |
-   | Scopes | All scopes |
+   | Field  | Value                                                                                                                    |
+   | ------ | ------------------------------------------------------------------------------------------------------------------------ |
+   | Key    | `SANITY_REVALIDATE_SECRET`                                                                                               |
+   | Secret | tick **Contains secret values** if Netlify offers it                                                                     |
+   | Scopes | All scopes                                                                                                               |
    | Values | **Different value for each deploy context**: paste the secret under **Production** only, leave every other context empty |
 
 3. Save.
@@ -320,24 +327,25 @@ Why production only: the webhook calls only the production address. Deploy previ
 1. Open [sanity.io/manage](https://www.sanity.io/manage) → your project → **API → Webhooks**. If a webhook for this site exists already, edit it instead of creating a second one.
 2. **Create webhook** and fill in:
 
-   | Field | Value |
-   |---|---|
-   | Name | e.g. `Revalidate production site` |
-   | Description | optional |
-   | URL | `https://<your-site>/api/revalidate` |
-   | Dataset | the dataset this site reads, usually `production` |
-   | Trigger on | Create, Update, Delete |
-   | Filter | the condition below, exactly as shown, without `*[ ]` around it |
-   | Projection | `{_type}`, with the curly braces |
-   | Status | enabled |
-   | HTTP method | `POST` |
-   | HTTP headers | none |
-   | API version | leave the default |
-   | Drafts | off: only publishing triggers it |
-   | Versions | off |
-   | Secret | the secret from step 1 |
+   | Field        | Value                                                           |
+   | ------------ | --------------------------------------------------------------- |
+   | Name         | e.g. `Revalidate production site`                               |
+   | Description  | optional                                                        |
+   | URL          | `https://<your-site>/api/revalidate`                            |
+   | Dataset      | the dataset this site reads, usually `production`               |
+   | Trigger on   | Create, Update, Delete                                          |
+   | Filter       | the condition below, exactly as shown, without `*[ ]` around it |
+   | Projection   | `{_type}`, with the curly braces                                |
+   | Status       | enabled                                                         |
+   | HTTP method  | `POST`                                                          |
+   | HTTP headers | none                                                            |
+   | API version  | leave the default                                               |
+   | Drafts       | off: only publishing triggers it                                |
+   | Versions     | off                                                             |
+   | Secret       | the secret from step 1                                          |
 
    Filter:
+
    ```groq
    _type in ["home", "work", "page", "project", "projectCategory", "siteSettings", "siteNav", "siteCookieBanner", "siteAnalyticsSettings", "errorSettings", "siteLanguageSettings", "translation.metadata", "sanity.imageAsset", "mux.videoAsset"]
    ```
@@ -359,14 +367,14 @@ curl -X POST -H 'content-type: application/json' -d '{}' https://<your-site>/api
 
 Change any document in the Studio and publish it. Then open the webhook in sanity.io/manage and look at its **attempts log**:
 
-| Response | Meaning | Fix |
-|---|---|---|
-| `200 {"revalidated":true,"tags":[…]}` | Works | |
-| `200 {"revalidated":false,…}` | The type is in the filter but not in `WEBHOOK_TAG_MAP` | Add it to `web/sanity/cacheTags.ts` |
-| `500 SANITY_REVALIDATE_SECRET is not configured` | The secret doesn't reach the site | Step 2: Production context filled? Then step 4 |
-| `401 Invalid signature` | The secrets on Netlify and in Sanity differ | Paste the same secret into both, then step 4 |
-| `404` | Wrong URL | Check the address and the `/api/revalidate` path |
-| no entry at all | The webhook didn't fire | Check dataset, status and that the document's type is in the filter |
+| Response                                         | Meaning                                                | Fix                                                                 |
+| ------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------- |
+| `200 {"revalidated":true,"tags":[…]}`            | Works                                                  |                                                                     |
+| `200 {"revalidated":false,…}`                    | The type is in the filter but not in `WEBHOOK_TAG_MAP` | Add it to `web/sanity/cacheTags.ts`                                 |
+| `500 SANITY_REVALIDATE_SECRET is not configured` | The secret doesn't reach the site                      | Step 2: Production context filled? Then step 4                      |
+| `401 Invalid signature`                          | The secrets on Netlify and in Sanity differ            | Paste the same secret into both, then step 4                        |
+| `404`                                            | Wrong URL                                              | Check the address and the `/api/revalidate` path                    |
+| no entry at all                                  | The webhook didn't fire                                | Check dataset, status and that the document's type is in the filter |
 
 #### Later
 
@@ -384,6 +392,7 @@ The filter lists every document type the site shows, `translation.metadata` for 
 2. Set `SANITY_STUDIO_PROJECT_ID`, `SANITY_STUDIO_PREVIEW_ORIGIN` (the site's production origin) and `SANITY_STUDIO_HOSTING_URL` (the Studio's URL). Optional: `SANITY_STUDIO_WEB_PREVIEW_ORIGINS`, `SANITY_AUTH_TOKEN`.
 3. Add the Studio's domain, e.g. `studio.your-domain.tld`, under **Domain management**.
 4. Add that origin to Sanity's CORS origins **with credentials**, or login fails:
+
    ```bash
    pnpm --filter studio exec sanity cors add https://studio.your-domain.tld --credentials
    ```
@@ -422,11 +431,11 @@ Keep in mind:
 
 Without any setting, both sites follow the deploy context:
 
-| Netlify deploy context | Dataset |
-|---|---|
-| Production | `production` |
+| Netlify deploy context          | Dataset       |
+| ------------------------------- | ------------- |
+| Production                      | `production`  |
 | Deploy previews (pull requests) | `development` |
-| Branch deploys | `development` |
+| Branch deploys                  | `development` |
 
 To use another dataset, set `SANITY_STUDIO_DATASET` in that site's environment. You can give each deploy context, and each branch, its own value. Site and Studio are set separately.
 
@@ -475,19 +484,19 @@ The site is a standard Next.js app: set the same variables. Outside Netlify and 
 
 Run from the repository root.
 
-| Command | Does |
-|---|---|
-| `pnpm dev` | Starts site (3000) and Studio (3333). `pnpm web:dev` or `pnpm studio:dev` starts one |
-| `pnpm generate` | Regenerates schema and query types. Run it after every schema or query change |
-| `pnpm check:wiring` | Checks that every module is registered everywhere |
-| `pnpm typecheck` | TypeScript in all packages |
-| `pnpm lint` / `pnpm format` | Biome check / Biome fix |
-| `pnpm build` | Builds site and Studio |
-| `pnpm gen:module <Name>` | Creates a module, see [Modules](#modules) |
-| `pnpm clear:modules` | Empties the page stack for a project's own modules, see [Modules](#modules) |
-| `pnpm studio:sync-prod-to-dev` | Copies `production` into `development` |
-| `pnpm studio:register` | Registers the Netlify Studio with Sanity |
-| `pnpm studio:deploy` | Deploys the Studio to Sanity Hosting |
+| Command                        | Does                                                                                 |
+| ------------------------------ | ------------------------------------------------------------------------------------ |
+| `pnpm dev`                     | Starts site (3000) and Studio (3333). `pnpm web:dev` or `pnpm studio:dev` starts one |
+| `pnpm generate`                | Regenerates schema and query types. Run it after every schema or query change        |
+| `pnpm check:wiring`            | Checks that every module is registered everywhere                                    |
+| `pnpm typecheck`               | TypeScript in all packages                                                           |
+| `pnpm lint` / `pnpm format`    | Biome check / Biome fix                                                              |
+| `pnpm build`                   | Builds site and Studio                                                               |
+| `pnpm gen:module <Name>`       | Creates a module, see [Modules](#modules)                                            |
+| `pnpm clear:modules`           | Empties the page stack for a project's own modules, see [Modules](#modules)          |
+| `pnpm studio:sync-prod-to-dev` | Copies `production` into `development`                                               |
+| `pnpm studio:register`         | Registers the Netlify Studio with Sanity                                             |
+| `pnpm studio:deploy`           | Deploys the Studio to Sanity Hosting                                                 |
 
 [`AGENTS.md`](AGENTS.md) → "CLI command reference" lists every script of root, site and Studio.
 
@@ -533,6 +542,7 @@ Every migration can run twice without harm. [`studio/scripts/README.md`](studio/
 ## Starting a new project
 
 1. Copy one [branch](#choose-a-branch) into a new repository, without its history, as its `main`, and start `development` from it:
+
    ```bash
    git clone --depth 1 --branch <branch> https://github.com/backendforth/next-sanity-starter.git my-site
    cd my-site
@@ -543,6 +553,7 @@ Every migration can run twice without harm. [`studio/scripts/README.md`](studio/
    git commit -m "chore: copy next-sanity-starter <branch> at <commit>"
    git switch -c development
    ```
+
    Add your GitHub repository as `origin` and push both branches.
 2. Add the "This repository" block to the top of `AGENTS.md`, with the starter branch and commit ([`AGENTS.md`](AGENTS.md) → "Projects built from this starter").
 3. Delete the workflows in `.github/workflows/` other than `ci.yml` and `netlify-deploy.yml`: Claude review, Dependabot review and auto-merge and the Slack notifications need the starter organisation's secrets.
@@ -554,14 +565,14 @@ Every migration can run twice without harm. [`studio/scripts/README.md`](studio/
 
 ## Further reading
 
-| Document | Covers |
-|---|---|
-| [`AGENTS.md`](AGENTS.md) | Rules, the module pattern, every script, how-tos, the branch differences |
-| [`studio/README.md`](studio/README.md) | The Studio's features and structure |
-| [`web/README.md`](web/README.md) | The site: languages, freshness |
-| [`web/sanity/README.md`](web/sanity/README.md) | Data layer, GROQ, Presentation troubleshooting |
-| [`web/src/i18n/README.md`](web/src/i18n/README.md) | Language routing and fallback |
-| [`studio/scripts/README.md`](studio/scripts/README.md) | Studio scripts and content migrations |
+| Document                                               | Covers                                                                   |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [`AGENTS.md`](AGENTS.md)                               | Rules, the module pattern, every script, how-tos, the branch differences |
+| [`studio/README.md`](studio/README.md)                 | The Studio's features and structure                                      |
+| [`web/README.md`](web/README.md)                       | The site: languages, freshness                                           |
+| [`web/sanity/README.md`](web/sanity/README.md)         | Data layer, GROQ, Presentation troubleshooting                           |
+| [`web/src/i18n/README.md`](web/src/i18n/README.md)     | Language routing and fallback                                            |
+| [`studio/scripts/README.md`](studio/scripts/README.md) | Studio scripts and content migrations                                    |
 
 [`AGENTS.md`](AGENTS.md) → "Per-folder README index" lists every README.
 

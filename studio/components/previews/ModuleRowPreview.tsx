@@ -28,6 +28,7 @@ const thumbStyle = {
  * thumbnail, optional kicker line, title, subtitle.
  */
 export function moduleRowPreview(kicker?: string) {
+  // biome-ignore lint/correctness/noComponentHookFactories: called once per module at schema definition time, so the component identity is stable.
   return function ModuleRowPreview(props: PreviewProps) {
     const { title, subtitle, media } = props;
 

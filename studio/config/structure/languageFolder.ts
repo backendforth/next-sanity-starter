@@ -162,8 +162,9 @@ function typeList(
 
 /**
  * A singleton type's document in `language`: the oldest published one, else the oldest
- * draft-only one (its id without `drafts.`). A second document in a language (`onePerLanguage`
- * blocks its publish) shows only under "All languages".
+ * draft-only one (its id without `drafts.`). A published id may hold dots (`home.en`), so only
+ * the `drafts.` and `versions.` prefixes mark the others. A second document in a language
+ * (`onePerLanguage` blocks its publish) shows only under "All languages".
  */
 async function documentIdInLanguage(
   client: SanityClient,
@@ -175,7 +176,10 @@ async function documentIdInLanguage(
     { type, language },
     { perspective: "raw" },
   );
-  const published = ids.find((documentId) => !documentId.includes("."));
+  const published = ids.find(
+    (documentId) =>
+      !documentId.startsWith("drafts.") && !documentId.startsWith("versions."),
+  );
   const draft = ids.find((documentId) => documentId.startsWith("drafts."));
   return published ?? draft?.slice("drafts.".length);
 }

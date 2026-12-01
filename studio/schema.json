@@ -2342,6 +2342,22 @@
         },
         "optional": false
       },
+      "slug": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "slug"
+        },
+        "optional": false
+      },
+      "body": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "richTextMedia"
+        },
+        "optional": true
+      },
       "titleMedia": {
         "type": "objectAttribute",
         "value": {
@@ -2369,22 +2385,6 @@
               "name": "projectCategory.reference"
             }
           }
-        },
-        "optional": true
-      },
-      "slug": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "inline",
-          "name": "slug"
-        },
-        "optional": false
-      },
-      "body": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "inline",
-          "name": "richTextMedia"
         },
         "optional": true
       },

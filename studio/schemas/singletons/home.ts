@@ -1,11 +1,10 @@
 import { HomeIcon } from "@sanity/icons/Home";
-import { SearchIcon } from "@sanity/icons/Search";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 import { onePerLanguage } from "../../utils/onePerLanguage";
 import { plainLabel } from "../../utils/plainLabel";
 import { languageField } from "../fields/languageField";
 import { modulesArrayField } from "../fields/modulesArrayField";
+import { PAGE_GROUPS } from "../fields/pageGroups";
 
 export const home = defineType({
   name: "home",
@@ -13,29 +12,17 @@ export const home = defineType({
   type: "document",
   validation: onePerLanguage,
   icon: HomeIcon,
-  groups: [
-    {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-    {
-      title: "SEO",
-      name: "seo",
-      icon: SearchIcon,
-    },
-  ],
+  groups: PAGE_GROUPS,
   fields: [
     languageField,
     {
       name: "title",
       title: "Title",
       type: "string",
-      group: "editorial",
+      group: "content",
       validation: (rule) => rule.required(),
     },
-
-    modulesArrayField({ group: "editorial" }),
+    modulesArrayField({ group: "content" }),
     {
       name: "seo",
       title: "SEO",

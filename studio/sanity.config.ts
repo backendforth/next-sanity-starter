@@ -101,6 +101,11 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
   },
+  form: {
+    // Every array shows all its items. Sanity folds long ones after 4 behind "Show all n
+    // items", which hides most of a page's modules (AGENTS.md → "Studio forms and structure").
+    arrays: { collapseItems: { enabled: false } },
+  },
   document: {
     // Keeps the fixed-id singletons out of every Create menu and drops their duplicate action.
     singletons: SINGLETON_DEFINITIONS,

@@ -1,6 +1,4 @@
 import { DocumentTextIcon } from "@sanity/icons/DocumentText";
-import { SearchIcon } from "@sanity/icons/Search";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 import { plainLabel } from "../../utils/plainLabel";
 import {
@@ -9,31 +7,21 @@ import {
 } from "../../utils/validateSlug";
 import { languageField } from "../fields/languageField";
 import { modulesArrayField } from "../fields/modulesArrayField";
+import { PAGE_GROUPS } from "../fields/pageGroups";
 
 export const page = defineType({
   name: "page",
   title: "Page",
   type: "document",
   icon: DocumentTextIcon,
-  groups: [
-    {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-    {
-      title: "SEO",
-      name: "seo",
-      icon: SearchIcon,
-    },
-  ],
+  groups: PAGE_GROUPS,
   fields: [
     languageField,
     {
       name: "title",
       title: "Title",
       type: "string",
-      group: "editorial",
+      group: "content",
       validation: (rule) => rule.required(),
     },
     {
@@ -48,9 +36,9 @@ export const page = defineType({
         isUnique: isUniquePerLanguage,
       },
       validation: validatePageSlug,
-      group: "editorial",
+      group: "content",
     },
-    modulesArrayField({ group: "editorial" }),
+    modulesArrayField({ group: "content" }),
     {
       name: "seo",
       title: "SEO",

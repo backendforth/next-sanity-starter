@@ -1,6 +1,4 @@
 import { CaseIcon } from "@sanity/icons/Case";
-import { SearchIcon } from "@sanity/icons/Search";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType, type PreviewValue } from "sanity";
 import { PROJECT_URL_PREFIX } from "../../config/presentation/conventions";
 import { plainLabel } from "../../utils/plainLabel";
@@ -11,22 +9,20 @@ import {
   sameLanguageReferenceFilter,
 } from "../constants/references";
 import { languageField } from "../fields/languageField";
+import { PAGE_GROUPS } from "../fields/pageGroups";
 
 export const project = defineType({
   name: "project",
   title: "Project",
   type: "document",
   icon: CaseIcon,
-  groups: [
+  groups: PAGE_GROUPS,
+  fieldsets: [
     {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-    {
-      title: "SEO",
-      name: "seo",
-      icon: SearchIcon,
+      name: "card",
+      title: "Card",
+      description:
+        "How the project shows on content cards. The project page doesn't show these.",
     },
   ],
   fields: [
@@ -35,14 +31,35 @@ export const project = defineType({
       name: "title",
       title: "Title",
       type: "string",
-      group: "editorial",
+      group: "content",
       validation: (rule) => rule.required(),
+    },
+    {
+      name: "slug",
+      title: "Path",
+      description:
+        "URL path for this project (e.g. yoursite.com/work/my-path). Use lowercase letters, numbers, and hyphens. The same slug may be reused on different language variants.",
+      type: "slug",
+      options: {
+        maxLength: 96,
+        source: "title",
+        isUnique: isUniquePerLanguage,
+      },
+      validation: validateSlug,
+      group: "content",
+    },
+    {
+      name: "body",
+      title: "Body",
+      type: "richTextMedia",
+      group: "content",
     },
     {
       name: "titleMedia",
       title: "Title media",
       type: "module.media",
-      group: "editorial",
+      group: "content",
+      fieldset: "card",
       /* `module.media` checks its own type and asset fields. */
       validation: (rule) => rule.required(),
     },
@@ -62,27 +79,8 @@ export const project = defineType({
           },
         },
       ],
-      group: "editorial",
-    },
-    {
-      name: "slug",
-      title: "Path",
-      description:
-        "URL path for this project (e.g. yoursite.com/work/my-path). Use lowercase letters, numbers, and hyphens. The same slug may be reused on different language variants.",
-      type: "slug",
-      options: {
-        maxLength: 96,
-        source: "title",
-        isUnique: isUniquePerLanguage,
-      },
-      validation: validateSlug,
-      group: "editorial",
-    },
-    {
-      name: "body",
-      title: "Body",
-      type: "richTextMedia",
-      group: "editorial",
+      group: "content",
+      fieldset: "card",
     },
     {
       name: "seo",

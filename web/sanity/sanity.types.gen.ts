@@ -423,14 +423,14 @@ export type Project = {
   _rev: string;
   language?: string;
   title: string;
+  slug: Slug;
+  body?: RichTextMedia;
   titleMedia: ModuleMedia;
   categories?: Array<
     {
       _key: string;
     } & ProjectCategoryReference
   >;
-  slug: Slug;
-  body?: RichTextMedia;
   seo?: SeoPage;
 };
 

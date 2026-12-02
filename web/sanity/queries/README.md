@@ -6,12 +6,12 @@ GROQ reference: [sanity.io/docs/groq](https://www.sanity.io/docs/groq). **Vision
 
 ## Contents
 
-| Path                                    | Role                                                                                                                                                                                                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`index.ts`](./index.ts)                | The full queries (`defineQuery`): page queries, `siteChromeQuery`, `siteLanguageSettingsQuery`, slug and sitemap queries.                                                                                            |
-| [`snippets/`](./snippets/README.md)     | Fragments: `linkQuery`, `pageSeoQuery`, `imageQuery`, `videoQuery`, `routePathProjection`; plus the shell bundle `siteChromeQuery` (nav, cookie banner, site settings, analytics, 404 copy) and the sitemap queries. |
-| [`components/`](./components/README.md) | `components/modules/` — `modulesQuery` and per-`module.*` projections; `components/text/richTextMedia.ts` — `richTextMediaQuery` for portable text bodies.                                                           |
-| [`pages/`](./pages/README.md)           | Full document queries: `homeQuery`, `workQuery`, `pageBySlugQuery`, `projectBySlugQuery`.                                                                                                                            |
+| Path | Role |
+|------|------|
+| [`index.ts`](./index.ts) | The full queries (`defineQuery`): page queries, `siteChromeQuery`, `siteLanguageSettingsQuery`, slug and sitemap queries. |
+| [`snippets/`](./snippets/README.md) | Fragments: `linkQuery`, `pageSeoQuery`, `imageQuery`, `videoQuery`, `routePathProjection`; plus the shell bundle `siteChromeQuery` (nav, cookie banner, site settings, analytics, 404 copy) and the sitemap queries. |
+| [`components/`](./components/README.md) | `components/modules/` — `modulesQuery` and per-`module.*` projections; `components/text/richTextMedia.ts` — `richTextMediaQuery` for portable text bodies. |
+| [`pages/`](./pages/README.md) | Full document queries: `homeQuery`, `workQuery`, `pageBySlugQuery`, `projectBySlugQuery`. |
 
 **Flow:** fragments are interpolated into the full queries in `pages/` and `snippets/`. Routes run those through the fetchers in [`../fetchSanityData.ts`](../fetchSanityData.ts) (`sanityFetch`); published-only reads go through [`../cachedSanityQuery.ts`](../cachedSanityQuery.ts).
 
@@ -25,23 +25,23 @@ Every full query is a `defineQuery(...)`; `pnpm generate` writes its result type
 
 ## Parameters
 
-| Query                                                                    | Parameter | Example                                               |
-| ------------------------------------------------------------------------ | --------- | ----------------------------------------------------- |
+| Query | Parameter | Example |
+|-------|-----------|--------|
 | Every query for a per-language document (pages and the shell, see below) | `$locale` | Language id from `siteLanguageSettings`, e.g. `"en"`. |
-| `pageBySlugQuery`, `projectBySlugQuery`                                  | `$slug`   | Slug string without leading slash, e.g. `"about"`.    |
+| `pageBySlugQuery`, `projectBySlugQuery` | `$slug` | Slug string without leading slash, e.g. `"about"`. |
 
 ## Per-language documents
 
 This branch keeps **one document per language** (`@sanity/document-internationalization`). Queries select the document for the route's language by type and `language`, never by `_id`:
 
-| Type               | Purpose                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| `home`, `work`     | Home and Work landing pages (`modules[]`)                      |
-| `page`, `project`  | Slug routes — `slug.current == $slug && language == $locale`   |
-| `siteSettings`     | Brand title, favicon, SEO fallback (part of `siteChromeQuery`) |
-| `siteNav`          | Main + footer menus                                            |
-| `errorSettings`    | 404 copy                                                       |
-| `siteCookieBanner` | Cookie banner copy                                             |
+| Type | Purpose |
+|------|--------|
+| `home`, `work` | Home and Work landing pages (`modules[]`) |
+| `page`, `project` | Slug routes — `slug.current == $slug && language == $locale` |
+| `siteSettings` | Brand title, favicon, SEO fallback (part of `siteChromeQuery`) |
+| `siteNav` | Main + footer menus |
+| `errorSettings` | 404 copy |
+| `siteCookieBanner` | Cookie banner copy |
 
 Pattern: `*[_type == "siteNav" && language == $locale][0]`. The cookie banner falls back to the default language's document, and the favicon always comes from it (see `siteChromeQuery`).
 

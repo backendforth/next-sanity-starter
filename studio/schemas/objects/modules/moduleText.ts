@@ -5,17 +5,18 @@ import { plainLabel } from "../../../utils/plainLabel";
 export const moduleText = defineType({
   name: "module.text",
   title: "Text",
+  description: "A title and rich text.",
   type: "object",
   icon: TextIcon,
   fields: [
     {
       name: "heading",
-      title: "Heading",
+      title: "Title",
       type: "string",
     },
     {
       name: "body",
-      title: "Body",
+      title: "Text",
       type: "richTextMedia",
     },
   ],
@@ -26,7 +27,7 @@ export const moduleText = defineType({
     prepare({ heading }) {
       return {
         title: plainLabel(heading, "Text"),
-        subtitle: "Text module",
+        subtitle: "Text",
       };
     },
   },

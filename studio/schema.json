@@ -1579,17 +1579,17 @@
           },
           "optional": true
         },
-        "allowUnmute": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "boolean"
-          },
-          "optional": true
-        },
         "caption": {
           "type": "objectAttribute",
           "value": {
             "type": "string"
+          },
+          "optional": true
+        },
+        "allowUnmute": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
           },
           "optional": true
         }
@@ -1664,18 +1664,18 @@
           },
           "optional": true
         },
+        "caption": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
         "videoSettings": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "videoSettings"
-          },
-          "optional": true
-        },
-        "caption": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string"
           },
           "optional": true
         }
@@ -1862,13 +1862,6 @@
           },
           "optional": false
         },
-        "title": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "string"
-          },
-          "optional": true
-        },
         "reference": {
           "type": "objectAttribute",
           "value": {
@@ -1901,18 +1894,25 @@
           },
           "optional": true
         },
-        "blank": {
-          "type": "objectAttribute",
-          "value": {
-            "type": "boolean"
-          },
-          "optional": true
-        },
         "func": {
           "type": "objectAttribute",
           "value": {
             "type": "inline",
             "name": "linkFunctions"
+          },
+          "optional": true
+        },
+        "title": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "string"
+          },
+          "optional": true
+        },
+        "blank": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
           },
           "optional": true
         }
@@ -2732,6 +2732,22 @@
         },
         "optional": false
       },
+      "slug": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "slug"
+        },
+        "optional": false
+      },
+      "body": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "inline",
+          "name": "richTextMedia"
+        },
+        "optional": true
+      },
       "titleMedia": {
         "type": "objectAttribute",
         "value": {
@@ -2759,22 +2775,6 @@
               "name": "projectCategory.reference"
             }
           }
-        },
-        "optional": true
-      },
-      "slug": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "inline",
-          "name": "slug"
-        },
-        "optional": false
-      },
-      "body": {
-        "type": "objectAttribute",
-        "value": {
-          "type": "inline",
-          "name": "richTextMedia"
         },
         "optional": true
       },

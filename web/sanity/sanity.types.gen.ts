@@ -279,8 +279,8 @@ export type MediaVideoLoop = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  allowUnmute?: boolean;
   caption?: string;
+  allowUnmute?: boolean;
 };
 
 export type MediaVideo = {
@@ -293,8 +293,8 @@ export type MediaVideo = {
     crop?: SanityImageCrop;
     _type: "image";
   };
-  videoSettings?: VideoSettings;
   caption?: string;
+  videoSettings?: VideoSettings;
 };
 
 export type MediaImage = {
@@ -329,11 +329,11 @@ export type WorkReference = {
 export type Link = {
   _type: "link";
   type: "internal" | "external" | "function";
-  title?: string;
   reference?: HomeReference | PageReference | WorkReference | ProjectReference;
   url?: string;
-  blank?: boolean;
   func?: LinkFunctions;
+  title?: string;
+  blank?: boolean;
 };
 
 export type SeoFallback = {
@@ -489,14 +489,14 @@ export type Project = {
   _rev: string;
   language?: string;
   title: string;
+  slug: Slug;
+  body?: RichTextMedia;
   titleMedia: ModuleMedia;
   categories?: Array<
     {
       _key: string;
     } & ProjectCategoryReference
   >;
-  slug: Slug;
-  body?: RichTextMedia;
   seo?: SeoPage;
 };
 
@@ -1340,30 +1340,30 @@ export type HomeQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: null;
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkInternal";
                     resolvedReference:
                       | {
@@ -1384,32 +1384,32 @@ export type HomeQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func: {
                       key: "open-cookie-preferences";
                     } | null;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkFunction";
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url: string | null;
-                    blank: boolean | null;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank: boolean | null;
                     linkType: "linkExternal";
                   }
               > | null;
@@ -1938,30 +1938,30 @@ export type PageBySlugQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: null;
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkInternal";
                     resolvedReference:
                       | {
@@ -1982,32 +1982,32 @@ export type PageBySlugQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func: {
                       key: "open-cookie-preferences";
                     } | null;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkFunction";
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url: string | null;
-                    blank: boolean | null;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank: boolean | null;
                     linkType: "linkExternal";
                   }
               > | null;
@@ -2263,30 +2263,30 @@ export type ProjectBySlugQueryResult = {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: string | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url?: string;
-              blank?: boolean;
               func?: LinkFunctions;
+              title: string | null;
+              blank?: boolean;
               linkType: null;
             }
           | {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: string | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url?: string;
-              blank?: boolean;
               func?: LinkFunctions;
+              title: string | null;
+              blank?: boolean;
               linkType: "linkInternal";
               resolvedReference:
                 | {
@@ -2307,32 +2307,32 @@ export type ProjectBySlugQueryResult = {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: string | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url?: string;
-              blank?: boolean;
               func: {
                 key: "open-cookie-preferences";
               } | null;
+              title: string | null;
+              blank?: boolean;
               linkType: "linkFunction";
             }
           | {
               _key: string;
               _type: "link";
               type: "external" | "function" | "internal";
-              title: string | null;
               reference?:
                 | HomeReference
                 | PageReference
                 | ProjectReference
                 | WorkReference;
               url: string | null;
-              blank: boolean | null;
               func?: LinkFunctions;
+              title: string | null;
+              blank: boolean | null;
               linkType: "linkExternal";
             }
         > | null;
@@ -2853,30 +2853,30 @@ export type WorkQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: null;
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkInternal";
                     resolvedReference:
                       | {
@@ -2897,32 +2897,32 @@ export type WorkQueryResult = {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url?: string;
-                    blank?: boolean;
                     func: {
                       key: "open-cookie-preferences";
                     } | null;
+                    title: string | null;
+                    blank?: boolean;
                     linkType: "linkFunction";
                   }
                 | {
                     _key: string;
                     _type: "link";
                     type: "external" | "function" | "internal";
-                    title: string | null;
                     reference?:
                       | HomeReference
                       | PageReference
                       | ProjectReference
                       | WorkReference;
                     url: string | null;
-                    blank: boolean | null;
                     func?: LinkFunctions;
+                    title: string | null;
+                    blank: boolean | null;
                     linkType: "linkExternal";
                   }
               > | null;
@@ -3452,24 +3452,24 @@ export type SiteChromeQueryResult = {
             _key: string;
             _type: "link";
             type: "external" | "function" | "internal";
-            title: string | null;
             reference?:
               HomeReference | PageReference | ProjectReference | WorkReference;
             url?: string;
-            blank?: boolean;
             func?: LinkFunctions;
+            title: string | null;
+            blank?: boolean;
             linkType: null;
           }
         | {
             _key: string;
             _type: "link";
             type: "external" | "function" | "internal";
-            title: string | null;
             reference?:
               HomeReference | PageReference | ProjectReference | WorkReference;
             url?: string;
-            blank?: boolean;
             func?: LinkFunctions;
+            title: string | null;
+            blank?: boolean;
             linkType: "linkInternal";
             resolvedReference:
               | {
@@ -3490,26 +3490,26 @@ export type SiteChromeQueryResult = {
             _key: string;
             _type: "link";
             type: "external" | "function" | "internal";
-            title: string | null;
             reference?:
               HomeReference | PageReference | ProjectReference | WorkReference;
             url?: string;
-            blank?: boolean;
             func: {
               key: "open-cookie-preferences";
             } | null;
+            title: string | null;
+            blank?: boolean;
             linkType: "linkFunction";
           }
         | {
             _key: string;
             _type: "link";
             type: "external" | "function" | "internal";
-            title: string | null;
             reference?:
               HomeReference | PageReference | ProjectReference | WorkReference;
             url: string | null;
-            blank: boolean | null;
             func?: LinkFunctions;
+            title: string | null;
+            blank: boolean | null;
             linkType: "linkExternal";
           }
       > | null;

@@ -28,7 +28,7 @@ export const siteSettings = defineType({
   fields: [
     languageField,
     {
-      title: "Site Title",
+      title: "Site title",
       name: "title",
       type: "string",
       validation: (rule) => rule.required(),

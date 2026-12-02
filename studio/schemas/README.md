@@ -5,7 +5,7 @@ Schema types are defined with `defineType` from `sanity` and grouped in folders 
 ## 1. Create the type
 
 - **Document** — `type: "document"`, unique `_id` per document (e.g. `schemas/documents/page.ts`).
-- **Singleton** — still `type: "document"`. A global singleton has a fixed id: it is registered with the Studio's singletons API (`SINGLETON_DEFINITIONS` in `config/singletons.ts`), and structure opens it with `S.listItem().singleton("siteLanguageSettings")`. A per-language singleton such as `home` (`schemas/singletons/home.ts`) has one document per language; list it with `S.documentTypeList` and add it to `SINGLETON_PREVIEW_ROLE` in `config/singletons.ts` for its Web Preview role and to keep it out of the Create menus.
+- **Singleton** — still `type: "document"`. A global singleton has a fixed id: it is registered with the Studio's singletons API (`SINGLETON_DEFINITIONS` in `config/singletons.ts`), and structure opens it with `S.listItem().singleton("siteLanguageSettings")`. A per-language singleton such as `home` (`schemas/singletons/home.ts`) has one document per language; list it with `languageFolderItem(S, context, { type, …, singleton: true })` (`config/structure/languageFolder.ts`) and add it to `SINGLETON_PREVIEW_ROLE` in `config/singletons.ts` for its Web Preview role and to keep it out of the Create menus.
 - **Object** — `type: "object"` for nested blocks, modules, SEO objects, links (`schemas/objects/...`).
 - **Root-level types** that are not documents (e.g. shared defs) follow the same `defineType` pattern.
 
@@ -39,7 +39,7 @@ CI fails if `pnpm generate` produces a diff. The web app has no hand-written San
 
 The sidebar does **not** read `schemaTypes`. Add an entry under **`config/structure/`**:
 
-- New file `config/structure/items/myPage.ts` that exports e.g. `myPageStructureItem(S)` using `S.documentTypeList("myPage")` (a per-language singleton too) or `S.listItem().singleton("myPage")` for a global singleton.
+- New file `config/structure/items/myPage.ts` that exports e.g. `myPageStructureItem(S, context)` returning `languageFolderItem(S, context, { type: "myPage", … })` for a translatable type (`singleton: true` for one document per language), or `S.listItem().singleton("myPage")` for a global singleton.
 - Import that item in **`config/structure/index.ts`** and add it to the `.items([...])` array (or under Settings).
 
 See **`config/structure/README.md`** for patterns.
@@ -48,6 +48,7 @@ See **`config/structure/README.md`** for patterns.
 
 If the type is **routable** in the Next.js app:
 
+- Give it the page tabs: **`groups: PAGE_GROUPS`** (`fields/pageGroups.ts`): title and path in no group, `modulesArrayField({ group: "modules" })` in `modules`, the `seo` field in `seo`, and list the fields in that order (a body-based type like `project` uses `PROJECT_GROUPS`, its body in `text`, its card fields in no group). No tab is the default: the Studio opens every page on "All fields", title and path on top (AGENTS.md → "Studio forms and structure").
 - Add the type name to **`PAGE_REFERENCES`** in `schemas/constants/references.ts` if it should appear in internal links and content-ref lists (`LINK_REFERENCES` includes it).
 - Extend **`SLUG_BASED_DOCUMENT_TYPES`** in `config/presentation/conventions.ts` if the URL is `/:slug` from `slug.current`, or **`PREFIXED_SLUG_DOCUMENT_TYPES`** if it sits under `PROJECT_URL_PREFIX` (`/work/:slug`).
 - Update **`config/presentation/resolve.ts`** (`presentationMainDocuments`) if you need a route other than `/` or `/:slug`.
@@ -95,6 +96,7 @@ Modules are **`type: "object"`** schema types whose name follows **`module.<some
 
 - The file `objects/modules/module<Name>.ts` exports `module<Name>` (`defineType`) with `name: "module.<id>"`. `pnpm check:wiring` finds a module only when file, export and name match.
 - A module needs no Desk structure item: it is an object, not a document.
+- Fields, titles and preview follow rules 6–9 in [`AGENTS.md`](../../AGENTS.md) → "Studio forms and structure": title, switch, content in the order the module shows it, display options last; a type `description` for the insert menu; preview title in the editor's words, subtitle "Type · detail".
 
 ### Inline is a choice per module
 

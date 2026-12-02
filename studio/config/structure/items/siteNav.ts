@@ -1,10 +1,20 @@
 import { MenuIcon } from "@sanity/icons/Menu";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function siteNavStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Navigation")
-    .icon(MenuIcon)
-    .id("site-nav")
-    .child(S.documentTypeList("siteNav").title("Navigation"));
+import { languageFolderItem } from "../languageFolder";
+
+export function siteNavStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "siteNav",
+    title: "Navigation",
+    icon: MenuIcon,
+    id: "site-nav",
+    singleton: true,
+  });
 }

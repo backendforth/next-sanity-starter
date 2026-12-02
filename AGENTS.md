@@ -38,6 +38,20 @@ Before writing code:
 | `web/sanity/types.ts` | Names for the generated query types (`sanity.types.gen.ts`). Derived only. |
 | `web/src/i18n/` | Locale routing, fallback config, path utils. |
 
+## Studio forms and structure
+
+How documents edit and where editors find them. Without these rules a form listed its fields in declaration order with the modules far down, long module lists folded after four items, field titles and previews differed from module to module, and the lists mixed every language.
+
+1. **Fields in page order.** Title and path, then what the page shows in that order (modules, body); then what only cards or search engines see.
+2. **All fields, no default tab.** No group is `default: true` anywhere, so every form opens on "All fields"; tabs only filter. Pages (`home`, `page`, `work`) use `PAGE_GROUPS` (`studio/schemas/fields/pageGroups.ts`): Modules (the `modules[]` stack alone), SEO; a project uses `PROJECT_GROUPS`: Text (its body), SEO. A project adds tabs there (a background effects tab, say), not in one document. Title and path belong to no tab and lead the form; the tabbed fields follow in tab order. A Content tab as the default was tried in a client project and dropped: it hid the other fields and, next to "All fields", filtered out almost nothing.
+3. **Collapsible means collapsed.** Presentation and rarely used settings start collapsed (`options: { collapsible: true, collapsed: true }`: carousel behaviour, player settings, tracker cookie texts). Content and anything with a required field can't collapse; no `collapsed: false`, which only invites folding away content that then gets missed. Arrays never collapse their items (`form.arrays.collapseItems.enabled: false` in `studio/sanity.config.ts`).
+4. **Modules: content first, presentation last.** A module's layout and display options follow its content fields.
+5. **Lists by language** (`variant/document-level` only). Every translatable type gets its structure item from `languageFolderItem` (`studio/config/structure/languageFolder.ts`): one entry per language, the default first, then "All languages". Collections list and create per language, sorted by their `ordering`; per-language singletons (`singleton: true`) open their document. New documents in a language use the `<type>-in-language` template (`studio/config/languageTemplates.ts`), which no Create menu offers. On `main` a document holds every language, so its lists stay one per type.
+6. **Field order.** Section title, then the switch that decides what else shows (source, selection, media type), then the content in the order the module shows it, then layout and display options. A part's own options follow it directly (a link's label after its target).
+7. **One name per concept.** Studio titles: "Title" for a heading, "Text" for rich text, "Buttons" for button lists, "Links" only for plain links, "Media", "Caption". Field names stay (`heading`, `body`): renaming one needs a content migration in every project.
+8. **Tabs only with two or more groups**, none `default: true`. A document of a few fields has no tabs.
+9. **Previews and descriptions.** Preview title: the editor's own words (title, caption, filename); subtitle: "Type · detail" (`Carousel · 3 slides`). Every module type has a `description` for the insert menu. A field gets one when its title doesn't say where it shows or what an empty value does.
+
 ## The module pattern (the most important concept)
 
 A **module** is one content block. It exists as two halves that must always evolve together:
@@ -337,6 +351,7 @@ Both `main` and `variant/document-level` ship this file. The two branches have c
 | Render-time resolution | Every translatable field through `sanityLocalizedText.ts` (`pickLocalizedString` / `pickLocalizedPortableTextBlocks` / `pickLocalizedValue`). | Fields already hold the route's language; render them directly. Only `resolveLinkLabel` still resolves localized arrays: a dataset shared with `main` holds main-shaped documents a link can point at. |
 | Shared singletons | `siteLanguageSettings` (both branches) and `siteAnalyticsSettings` are global singletons addressed by `_id`. | Same. |
 | Layout chrome | `app/[locale]/layout.tsx` fetches the chrome bundle (`fetchSiteChrome`: nav, cookie banner, site settings, analytics, 404 copy) in parallel with the locale check. | Fetches it (`fetchSiteChrome(locale)`) after `isAppLocale(locale)`: the bundle is per language, so its cache key needs a validated locale. |
+| Studio structure | One list per type (`S.documentTypeList`). | A folder per language for every translatable type (`languageFolderItem`), see "Studio forms and structure". |
 
 Everything else — `page`/`project`/`projectCategory`/`work`, all four `module.*` schemas, all four web renderers under `web/src/components/modules/`, flat `queries/components/modules/<name>.ts` with the barrel, the route paths from `queries/snippets/routePath.ts` (a deleted or unpublished link target renders without a link), the derived `web/sanity/types.ts`, the wiring tooling in `packages/` (only the `scaffold-module` templates follow the branch's field types), and the inline-module set (`module.media` + `module.carousel` on both) — is the same on both branches. Treat a difference you find there as **drift to be reconciled**, not as intended divergence.
 

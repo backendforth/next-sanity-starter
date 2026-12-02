@@ -9,6 +9,10 @@ import { muxInput } from "sanity-plugin-mux-input";
 import "./styles/fonts.css";
 import "./styles/portableTextStylePreviews.css";
 
+import {
+  isLanguageTemplate,
+  languageTemplates,
+} from "./config/languageTemplates";
 import { presentationLocationsResolver } from "./config/presentation/locationsResolver";
 import { presentationMainDocuments } from "./config/presentation/resolve";
 import {
@@ -100,6 +104,18 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
+    templates: (prev, { schema }) => [
+      ...prev,
+      ...languageTemplates(
+        TRANSLATABLE_SCHEMA_TYPES,
+        (type) => schema.get(type)?.title ?? type,
+      ),
+    ],
+  },
+  form: {
+    // Every array shows all its items. Sanity folds long ones after 4 behind "Show all n
+    // items", which hides most of a page's modules (AGENTS.md → "Studio forms and structure").
+    arrays: { collapseItems: { enabled: false } },
   },
   document: {
     // Keeps the fixed-id singletons out of every Create menu and drops their duplicate action.
@@ -107,11 +123,17 @@ export default defineConfig({
     actions: (prev, { singleton }) =>
       filterSingletonDocumentActions(prev, singleton),
     // `global` is the "Create" menu, `document` feeds the "Create new" button of reference
-    // inputs in a document pane; the per-language singletons are created only from their
-    // `structure` items.
+    // inputs in a document pane. The per-language singletons and the language templates are
+    // offered only in the `structure`, by its language folders.
     newDocumentOptions: (prev, { creationContext }) =>
       creationContext.type === "structure"
         ? prev
-        : prev.filter((item) => !isSingletonTemplate(item.templateId)),
+        : prev.filter(
+            (item) =>
+              !(
+                isSingletonTemplate(item.templateId) ||
+                isLanguageTemplate(item.templateId)
+              ),
+          ),
   },
 });

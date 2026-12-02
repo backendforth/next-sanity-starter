@@ -1,10 +1,20 @@
 import { ErrorOutlineIcon } from "@sanity/icons/ErrorOutline";
-import type { StructureBuilder } from "sanity/structure";
+import type {
+  StructureBuilder,
+  StructureResolverContext,
+} from "sanity/structure";
 
-export function errorSettingsStructureItem(S: StructureBuilder) {
-  return S.listItem()
-    .title("Error pages")
-    .icon(ErrorOutlineIcon)
-    .id("error-settings")
-    .child(S.documentTypeList("errorSettings").title("Error pages"));
+import { languageFolderItem } from "../languageFolder";
+
+export function errorSettingsStructureItem(
+  S: StructureBuilder,
+  context: StructureResolverContext,
+) {
+  return languageFolderItem(S, context, {
+    type: "errorSettings",
+    title: "Error pages",
+    icon: ErrorOutlineIcon,
+    id: "error-settings",
+    singleton: true,
+  });
 }

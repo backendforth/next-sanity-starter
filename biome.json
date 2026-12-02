@@ -13,6 +13,11 @@
 		"enabled": true,
 		"indentStyle": "tab"
 	},
+	"markdown": {
+		"formatter": {
+			"enabled": false
+		}
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
@@ -39,7 +44,7 @@
 	},
 	"overrides": [
 		{
-			"includes": ["studio/**"],
+			"includes": ["studio/**", "!studio/**/*.md"],
 			"formatter": {
 				"indentStyle": "space",
 				"indentWidth": 2

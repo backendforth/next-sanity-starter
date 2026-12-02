@@ -1,6 +1,4 @@
 import { CaseIcon } from "@sanity/icons/Case";
-import { SearchIcon } from "@sanity/icons/Search";
-import { TextIcon } from "@sanity/icons/Text";
 import { defineType, type PreviewValue } from "sanity";
 
 import { PROJECT_URL_PREFIX } from "../../config/presentation/conventions";
@@ -8,22 +6,20 @@ import { firstLocalizedLabel } from "../../utils/firstLocalizedLabel";
 import { titleSlugSource } from "../../utils/titleSlugSource";
 import { validateSlug } from "../../utils/validateSlug";
 import { NEWEST_FIRST_SUGGESTIONS } from "../constants/references";
+import { PROJECT_GROUPS } from "../fields/pageGroups";
 
 export const project = defineType({
   name: "project",
   title: "Project",
   type: "document",
   icon: CaseIcon,
-  groups: [
+  groups: PROJECT_GROUPS,
+  fieldsets: [
     {
-      title: "Editorial",
-      name: "editorial",
-      icon: TextIcon,
-    },
-    {
-      title: "SEO",
-      name: "seo",
-      icon: SearchIcon,
+      name: "card",
+      title: "Card",
+      description:
+        "How the project shows on content cards. The project page doesn't show these.",
     },
   ],
   fields: [
@@ -31,14 +27,31 @@ export const project = defineType({
       name: "title",
       title: "Title",
       type: "internationalizedArrayString",
-      group: "editorial",
       validation: (rule) => rule.required(),
+    },
+    {
+      name: "slug",
+      title: "Path",
+      description:
+        "URL path for this project (e.g. yoursite.com/work/my-path). Use lowercase letters, numbers, and hyphens.",
+      type: "slug",
+      options: {
+        maxLength: 96,
+        source: titleSlugSource,
+      },
+      validation: validateSlug,
+    },
+    {
+      name: "body",
+      title: "Text",
+      type: "internationalizedArrayRichTextMedia",
+      group: "text",
     },
     {
       name: "titleMedia",
       title: "Title media",
       type: "module.media",
-      group: "editorial",
+      fieldset: "card",
       /* `module.media` checks its own type and asset fields. */
       validation: (rule) => rule.required(),
     },
@@ -55,26 +68,7 @@ export const project = defineType({
           },
         },
       ],
-      group: "editorial",
-    },
-    {
-      name: "slug",
-      title: "Path",
-      description:
-        "URL path for this project (e.g. yoursite.com/work/my-path). Use lowercase letters, numbers, and hyphens.",
-      type: "slug",
-      options: {
-        maxLength: 96,
-        source: titleSlugSource,
-      },
-      validation: validateSlug,
-      group: "editorial",
-    },
-    {
-      name: "body",
-      title: "Body",
-      type: "internationalizedArrayRichTextMedia",
-      group: "editorial",
+      fieldset: "card",
     },
     {
       name: "seo",

@@ -61,7 +61,7 @@ export const siteLanguageSettings = defineType({
           preview: {
             select: { id: "id", title: "title" },
             prepare({ id, title }) {
-              return { title: title || id || "Language" };
+              return { title: title || id || "Language", subtitle: id };
             },
           },
         },

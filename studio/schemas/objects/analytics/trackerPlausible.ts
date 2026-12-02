@@ -8,6 +8,13 @@ export const trackerPlausible = defineType({
   type: "object",
   description:
     "Cookie-free, no cross-site identifiers, EU-hosted. Loads before consent. The IP is hashed server-side, so it still needs a lawful basis (usually legitimate interest) and a privacy policy entry.",
+  fieldsets: [
+    {
+      name: "cookieBanner",
+      title: "Cookie banner",
+      options: { collapsible: true, collapsed: true },
+    },
+  ],
   fields: [
     defineField({
       name: "enabled",
@@ -33,12 +40,15 @@ export const trackerPlausible = defineType({
     }),
     defineField({
       name: "cookieBannerLabel",
+      fieldset: "cookieBanner",
       title: "Cookie banner label",
+      description: "The provider's name in the cookie preferences.",
       type: "string",
       initialValue: "Plausible Analytics",
     }),
     defineField({
       name: "cookieBannerDescription",
+      fieldset: "cookieBanner",
       title: "Cookie banner description",
       description:
         "Shown in every language. Empty = the default text in the visitor's language.",

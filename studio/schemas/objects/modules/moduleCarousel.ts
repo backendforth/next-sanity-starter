@@ -7,19 +7,21 @@ import { firstLocalizedLabel } from "../../../utils/firstLocalizedLabel";
 export const moduleCarousel = defineType({
   name: "module.carousel",
   title: "Carousel",
+  description:
+    "Slides of images, videos and loops, with optional thumbnails, dots and autoplay.",
   type: "object",
   icon: ImagesIcon,
   fieldsets: [
     {
       name: "behavior",
       title: "Carousel behavior",
-      options: { collapsible: true, collapsed: false },
+      options: { collapsible: true, collapsed: true },
     },
   ],
   fields: [
     {
       name: "heading",
-      title: "Heading",
+      title: "Title",
       type: "internationalizedArrayString",
     },
     {
@@ -115,7 +117,7 @@ export const moduleCarousel = defineType({
 
       return {
         title: firstLocalizedLabel(heading, "Carousel"),
-        subtitle: `${count} slide${count === 1 ? "" : "s"}`,
+        subtitle: `Carousel · ${count} slide${count === 1 ? "" : "s"}`,
         media,
       };
     },

@@ -42,17 +42,17 @@ export const mediaVideoLoop = defineType({
       options: { hotspot: true },
     },
     {
+      name: "caption",
+      title: "Caption",
+      type: "internationalizedArrayString",
+    },
+    {
       type: "boolean",
       name: "allowUnmute",
       title: "Allow unmute",
       description:
         "Shows a small speaker button so visitors can turn sound on. The loop still starts muted.",
       initialValue: false,
-    },
-    {
-      name: "caption",
-      title: "Caption",
-      type: "internationalizedArrayString",
     },
   ],
   preview: {

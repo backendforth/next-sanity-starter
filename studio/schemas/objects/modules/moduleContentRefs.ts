@@ -34,12 +34,14 @@ const SELECTION_LABELS: Record<ContentRefSelectionMode, string> = {
 export const moduleContentRefs = defineType({
   name: "module.contentRefs",
   title: "Content references",
+  description:
+    "Cards linking to pages or projects: all of them or a selection, projects with an optional category filter.",
   type: "object",
   icon: DocumentsIcon,
   fields: [
     {
       name: "heading",
-      title: "Heading",
+      title: "Title",
       type: "internationalizedArrayString",
     },
     {
@@ -137,8 +139,8 @@ export const moduleContentRefs = defineType({
         sourceScope === "projects" && showProjectFilters ? " · filters" : "";
       const subtitle =
         selection === "all"
-          ? `${selectionLabel} · ${scopeLabel}${filters}`
-          : `${selectionLabel} · ${scopeLabel}${filters} · ${count} ref${count === 1 ? "" : "s"}`;
+          ? `Content references · ${selectionLabel} · ${scopeLabel}${filters}`
+          : `Content references · ${count} selected · ${scopeLabel}${filters}`;
       return {
         title,
         subtitle,

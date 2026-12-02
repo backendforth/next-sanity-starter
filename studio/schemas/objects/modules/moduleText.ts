@@ -6,17 +6,18 @@ import { firstLocalizedLabel } from "../../../utils/firstLocalizedLabel";
 export const moduleText = defineType({
   name: "module.text",
   title: "Text",
+  description: "A title and rich text.",
   type: "object",
   icon: TextIcon,
   fields: [
     {
       name: "heading",
-      title: "Heading",
+      title: "Title",
       type: "internationalizedArrayString",
     },
     {
       name: "body",
-      title: "Body",
+      title: "Text",
       type: "internationalizedArrayRichTextMedia",
     },
   ],
@@ -27,7 +28,7 @@ export const moduleText = defineType({
     prepare({ headingEntries }) {
       return {
         title: firstLocalizedLabel(headingEntries, "Text"),
-        subtitle: "Text module",
+        subtitle: "Text",
       };
     },
   },

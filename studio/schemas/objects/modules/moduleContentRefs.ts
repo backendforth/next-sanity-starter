@@ -10,6 +10,7 @@ import {
   PROJECT_REFERENCES,
   sameLanguageReferenceFilter,
 } from "../../constants/references";
+import { moduleHiddenField } from "../../fields/moduleHiddenField";
 
 type ContentRefsParent = {
   sourceScope?: ContentRefSourceScope;
@@ -37,6 +38,7 @@ export const moduleContentRefs = defineType({
   type: "object",
   icon: DocumentsIcon,
   fields: [
+    moduleHiddenField(),
     {
       name: "heading",
       title: "Heading",

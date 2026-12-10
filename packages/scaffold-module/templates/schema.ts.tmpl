@@ -2,6 +2,7 @@ import { ComposeIcon } from "@sanity/icons/Compose";
 import { defineType } from "sanity";
 
 import { plainLabel } from "../../../utils/plainLabel";
+import { moduleHiddenField } from "../../fields/moduleHiddenField";
 
 export const __MODULE_VAR__ = defineType({
   name: "__MODULE_NAME__",
@@ -9,6 +10,7 @@ export const __MODULE_VAR__ = defineType({
   type: "object",
   icon: ComposeIcon,
   fields: [
+    moduleHiddenField(),
     {
       name: "heading",
       title: "Heading",

@@ -2,6 +2,7 @@ import { ImagesIcon } from "@sanity/icons/Images";
 import { PlayIcon } from "@sanity/icons/Play";
 import { defineType, type PreviewValue } from "sanity";
 import { plainLabel } from "../../../utils/plainLabel";
+import { moduleHiddenField } from "../../fields/moduleHiddenField";
 
 export const moduleCarousel = defineType({
   name: "module.carousel",
@@ -16,6 +17,7 @@ export const moduleCarousel = defineType({
     },
   ],
   fields: [
+    moduleHiddenField(),
     {
       name: "heading",
       title: "Heading",

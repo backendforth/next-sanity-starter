@@ -3,7 +3,7 @@ import { moduleContentRefsQuery } from "./contentRefs";
 import { moduleMediaQuery } from "./media";
 import { moduleTextQuery } from "./text";
 
-export const modulesQuery = `modules[]{
+export const modulesQuery = `modules[hidden != true]{
   _key,
   _type,
   ${moduleTextQuery},

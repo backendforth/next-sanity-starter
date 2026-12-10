@@ -21,6 +21,7 @@ import { studioDataset } from "./config/sync/studioDataset";
 import { supportedLanguagesFromClient } from "./config/sync/supportedLanguages";
 import { schemaTypes } from "./schemas";
 import { languageField } from "./schemas/fields/languageField";
+import { withHiddenModules } from "./utils/hiddenModules";
 
 /**
  * Document types with one document per language (`@sanity/document-internationalization`):
@@ -99,7 +100,8 @@ export default defineConfig({
     }),
   ],
   schema: {
-    types: schemaTypes,
+    /* After the plugins' types (`prev`): their rules skip in hidden modules too. */
+    types: (prev) => withHiddenModules([...prev, ...schemaTypes]),
   },
   document: {
     // Keeps the fixed-id singletons out of every Create menu and drops their duplicate action.

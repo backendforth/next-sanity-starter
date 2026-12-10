@@ -6,7 +6,9 @@ import { ModulesStack, type PrerenderedModule } from "./ModulesStack";
 
 type DocumentShape = {
 	_id?: string;
-	modules?: Array<{ _key?: string } | null | undefined> | null;
+	modules?: Array<
+		{ _key?: string; hidden?: boolean } | null | undefined
+	> | null;
 };
 
 type Props = {
@@ -35,7 +37,9 @@ export function ModulesRendererClient({ documentId, initialModules }: Props) {
 			const reordered: PrerenderedModule[] = [];
 			for (const m of next) {
 				const key = m?._key;
-				if (!key) continue;
+				/* A module switched to hidden leaves at once; switched back, it returns with the
+				 * next refetch, as a new one does. */
+				if (!key || m?.hidden === true) continue;
 				const known = current.find((c) => c._key === key);
 				if (known) reordered.push(known);
 			}

@@ -2073,6 +2073,13 @@
             "value": "module.text"
           }
         },
+        "hidden": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "heading": {
           "type": "objectAttribute",
           "value": {
@@ -2104,6 +2111,13 @@
             "type": "string",
             "value": "module.contentRefs"
           }
+        },
+        "hidden": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         },
         "heading": {
           "type": "objectAttribute",
@@ -2198,6 +2212,13 @@
             "value": "module.media"
           }
         },
+        "hidden": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
+        },
         "type": {
           "type": "objectAttribute",
           "value": {
@@ -2258,6 +2279,13 @@
             "type": "string",
             "value": "module.carousel"
           }
+        },
+        "hidden": {
+          "type": "objectAttribute",
+          "value": {
+            "type": "boolean"
+          },
+          "optional": true
         },
         "heading": {
           "type": "objectAttribute",

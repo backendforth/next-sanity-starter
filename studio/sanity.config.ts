@@ -19,6 +19,7 @@ import { structure } from "./config/structure";
 import { internationalizedArrayLanguagesFromClient } from "./config/sync/internationalizedArrayLanguages";
 import { studioDataset } from "./config/sync/studioDataset";
 import { schemaTypes } from "./schemas";
+import { withHiddenModules } from "./utils/hiddenModules";
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID;
 const dataset = studioDataset;
@@ -85,7 +86,8 @@ export default defineConfig({
     }),
   ],
   schema: {
-    types: schemaTypes,
+    /* After the plugins' types (`prev`): their rules skip in hidden modules too. */
+    types: (prev) => withHiddenModules([...prev, ...schemaTypes]),
   },
   document: {
     // Keeps singletons out of every Create menu and drops their duplicate action.

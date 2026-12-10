@@ -2,6 +2,7 @@ import { TextIcon } from "@sanity/icons/Text";
 import { defineType } from "sanity";
 
 import { firstLocalizedLabel } from "../../../utils/firstLocalizedLabel";
+import { moduleHiddenField } from "../../fields/moduleHiddenField";
 
 export const moduleText = defineType({
   name: "module.text",
@@ -9,6 +10,7 @@ export const moduleText = defineType({
   type: "object",
   icon: TextIcon,
   fields: [
+    moduleHiddenField(),
     {
       name: "heading",
       title: "Heading",

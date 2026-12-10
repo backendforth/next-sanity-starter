@@ -86,10 +86,15 @@ Modules are **`type: "object"`** schema types whose name follows **`module.<some
 
 ### Adding a new module
 
-`pnpm gen:module <PascalName>` (`--inline` for a rich-text module) creates the files and wires every point, or writes nothing if an anchor is missing. By hand, follow the wiring checklist in [`AGENTS.md`](../../AGENTS.md) → "The module pattern". Two Studio details the checklist leaves out:
+`pnpm gen:module <PascalName>` (`--inline` for a rich-text module) creates the files and wires every point, or writes nothing if an anchor is missing. By hand, follow the wiring checklist in [`AGENTS.md`](../../AGENTS.md) → "The module pattern". Three Studio details the checklist leaves out:
 
 - The file `objects/modules/module<Name>.ts` exports `module<Name>` (`defineType`) with `name: "module.<id>"`. `pnpm check:wiring` finds a module only when file, export and name match.
 - A module needs no Desk structure item: it is an object, not a document.
+- Its first field is **`moduleHiddenField()`** (see below); `gen:module` writes it.
+
+### Hide switch (`moduleHiddenField`)
+
+Every module starts with **`moduleHiddenField()`** (`fields/moduleHiddenField.ts`): **`hidden`**, "Hide module?". While it is on, the site skips the module (`modulesQuery` selects `modules[hidden != true]`) and none of its rules run, so a half-finished module can be published; its preview subtitle starts with "Hidden". Both come from **`withHiddenModules()`** (`utils/hiddenModules.ts`), which `sanity.config.ts` runs over every type, the plugins' included: a rule or a preview needs nothing of its own. Only rules that are set are wrapped, since a field's `validation` replaces its named type's. The field hides outside the page stack (inline in rich text, a carousel slide).
 
 ### Inline is a choice per module
 

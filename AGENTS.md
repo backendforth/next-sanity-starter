@@ -60,6 +60,8 @@ A **module** is one content block. It exists as two halves that must always evol
 
 Then `pnpm generate` and commit `studio/schema.json` and `web/sanity/sanity.types.gen.ts`; CI rejects a diff. The module's TS type is not a wiring point — it is `ModuleOf<"module.<id>">`, derived from the generated query types of the page stack and of rich text, so it does not depend on either.
 
+Every module's first field is `moduleHiddenField()` ("Hide module?", `studio/schemas/fields/moduleHiddenField.ts`; `gen:module` writes it). While it is on, the site skips the module (`modulesQuery` selects `modules[hidden != true]`) and none of its rules run, nested and plugin types included: `withHiddenModules()` (`studio/utils/hiddenModules.ts`) wraps every `validation` once in `studio/sanity.config.ts`, and puts "Hidden · " in front of the module's preview subtitle. A new rule needs nothing of its own; a new query that reads `modules[]` outside `modulesQuery` adds `hidden != true`. The switch leads the form because it decides whether anything else of the module shows.
+
 Points 3, 5 and 6 are the **page stack**: a module editors add to a document's `modules[]` is in all three, a module that only lives inline in rich text is in none. Taking a module out of the page stack is those three lines; `check:wiring` names any left over. Every module stays in the page stack or inline: one that only lives inside another module (`module.media` without its own entries, only in a carousel's slides) gets projected to the parent's shape, keeps no `ModuleOf` type, and `check:wiring` fails it.
 
 ### Inline modules (opt-in)

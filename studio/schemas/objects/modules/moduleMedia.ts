@@ -3,6 +3,7 @@ import { PlayIcon } from "@sanity/icons/Play";
 import { defineType, type PreviewValue } from "sanity";
 
 import { getDurationString } from "../../../utils/helpers";
+import { moduleHiddenField } from "../../fields/moduleHiddenField";
 
 /** Whether a `mux.video` value has an uploaded asset. */
 function hasMuxAsset(mux: { asset?: unknown } | null | undefined): boolean {
@@ -15,6 +16,7 @@ export const moduleMedia = defineType({
   type: "object",
   icon: ImageIcon,
   fields: [
+    moduleHiddenField(),
     {
       name: "type",
       title: "Type",
